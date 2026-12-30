@@ -6,9 +6,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="arrival-screen" id="arrivalScreen" role="status" aria-label="Preparando el salto espacial">
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+    <div class="arrival-ring ring-outer" aria-hidden="true"></div>
+    <div class="arrival-ring ring-inner" aria-hidden="true"></div>
+    <div class="arrival-content">
+      <p class="arrival-kicker">TRANSMISIÓN RECIBIDA</p>
+      <span class="arrival-brand" data-text="ORBITA">ORBITA</span>
+      <p class="arrival-message"><span>CANAL 07</span> · PREPARANDO SALTO HIPERESPACIAL</p>
+      <div class="arrival-progress" aria-hidden="true"><span></span></div>
+      <button class="arrival-skip" id="skipArrival" type="button">INGRESAR A LA GALAXIA <span>↗</span></button>
+    </div>
+  </div>
   <header class="topbar"><a class="brand" href="#inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">MERCADO ESPACIAL</span></a><nav><a href="#buscar">Explorar catálogo</a><a href="#como-funciona">Cómo funciona</a></nav><a class="contact" href="mailto:hola@orbita-auto.example">Habla con misión <span>↗</span></a></header>
   <main id="inicio">
-    <section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> TECNOLOGÍA PARA IR MÁS ALLÁ</p><h1>Tu próximo<br>destino está <em>ahí fuera.</em></h1><p class="lead">Cohetes, hábitats orbitales y satélites. Explora vehículos espaciales y encuentra el equipo para tu próxima misión.</p><a class="scroll-link" href="#buscar"><span>↓</span> EXPLORAR CATÁLOGO</a></div>
+    <section class="hero"><div class="hero-grid" aria-hidden="true"></div><div class="hero-scan" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow"><i></i> TECNOLOGÍA PARA IR MÁS ALLÁ</p><p class="hero-transmission">ARCHIVO DE MISIÓN // 01</p><h1>Tu próximo<br><span>destino está</span> <em>ahí fuera.</em></h1><p class="lead">Cohetes, hábitats orbitales y satélites. Explora vehículos espaciales y encuentra el equipo para tu próxima misión.</p><a class="scroll-link" href="#buscar"><span>↓</span> EXPLORAR CATÁLOGO</a></div>
       <div class="globe-wrap" id="globeWrap"><div class="glow"></div><canvas id="globe" aria-label="Planeta interactivo: arrastra para girar"></canvas><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="pin pin-eu"><b>●</b><span>ÓRBITA BAJA</span></div><div class="pin pin-es"><b>●</b><span>DESTINO: LUNA</span></div><div class="globe-label"><span>EL ESPACIO, A TU ALCANCE</span><strong id="globeCaption">Tierra → más allá</strong></div><div class="drag-hint">↔ ARRASTRA PARA GIRAR</div></div>
       <div class="hero-note"><span>01 — 04</span><p>Equipamiento extraordinario<br>para misiones extraordinarias.</p></div></section>
     <section class="search-section" id="buscar"><div class="section-head"><div><p class="eyebrow">CATÁLOGO DE MISIÓN</p><h2>Encuentra tu próxima nave.</h2></div><span class="live"><i></i> CATÁLOGO ACTUALIZADO</span></div>

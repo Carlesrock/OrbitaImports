@@ -1,4 +1,12 @@
 const API_URL = window.ORBITA_API_URL || '';
+const arrivalScreen=document.querySelector('#arrivalScreen'),starfield=document.querySelector('#starfield');
+if(arrivalScreen&&starfield){
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reducedMotion)for(let i=0;i<100;i++){const star=document.createElement('span'),angle=Math.random()*360;star.className='light-streak';star.style.setProperty('--angle',`${angle}deg`);star.style.setProperty('--travel',`${40+Math.random()*65}vmax`);star.style.setProperty('--length',`${18+Math.random()*52}px`);star.style.setProperty('--delay',`${Math.random()*.35}s`);star.style.setProperty('--duration',`${1.1+Math.random()*.7}s`);starfield.append(star)}
+ const finishArrival=()=>{arrivalScreen.classList.add('is-leaving');window.setTimeout(()=>arrivalScreen.remove(),750)};
+ document.querySelector('#skipArrival').addEventListener('click',finishArrival);
+ window.setTimeout(finishArrival,reducedMotion?800:3200);
+}
 const sampleCars = [
  {id:'de-bmw-320d',brand:'BMW',model:'Serie 3 320d Touring',year:2021,country:'Alemania',city:'Múnich',price:26800,km:58400,fuel:'Diésel',color:'#9fa9aa'},
  {id:'nl-volvo-v60',brand:'Volvo',model:'V60 T6 Recharge',year:2022,country:'Países Bajos',city:'Ámsterdam',price:34900,km:39100,fuel:'Híbrido',color:'#728c9a'},
