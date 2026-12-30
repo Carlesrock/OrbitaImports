@@ -536,6 +536,52 @@
   transition:background .2s,color .2s;
 }
 .detail-contact:hover{background:var(--lime);color:#07131c}
+.detail-contact{border:0;cursor:pointer}
+.contract-dialog{
+  width:min(760px,calc(100vw - 28px));
+  max-height:calc(100vh - 28px);
+  padding:0;
+  border:1px solid #aeb8af;
+  background:#f7f7ef;
+  color:#07131c;
+  box-shadow:18px 18px 0 #07131c55;
+}
+.contract-dialog::backdrop{background:#07131cb8;backdrop-filter:blur(5px)}
+.contract-form{padding:32px}
+.contract-header{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #c8cec5;padding-bottom:20px}
+.contract-header h2{margin:8px 0 0;font:700 26px/1.1 'Orbitron',sans-serif;text-transform:uppercase}
+.contract-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #bcc5bd;background:transparent;color:#07131c;font-size:24px;cursor:pointer}
+.contract-close:hover{background:var(--lime)}
+.contract-unit{display:flex;justify-content:space-between;align-items:center;margin:16px 0 24px;padding:12px 14px;background:#e8ede5;font:9px 'DM Mono';letter-spacing:.06em}
+.contract-unit strong{font-size:14px}
+.contract-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contract-fields label{display:flex;flex-direction:column;gap:8px;color:#65716d;font:9px 'DM Mono';letter-spacing:.06em}
+.contract-fields input,.contract-fields select,.contract-fields textarea{
+  width:100%;
+  border:1px solid #bdc5bb;
+  background:#fff;
+  color:#07131c;
+  font:13px 'DM Sans';
+  letter-spacing:0;
+  outline:none;
+}
+.contract-fields input,.contract-fields select{height:46px;padding:0 12px}
+.contract-fields textarea{resize:vertical;padding:11px 12px}
+.contract-fields input:focus,.contract-fields select:focus,.contract-fields textarea:focus{border-color:#71820d;box-shadow:0 0 0 2px #d9ff553d}
+.contract-wide{grid-column:1/-1}
+.contract-consent{flex-direction:row!important;align-items:flex-start;color:#5f6c68!important;font:11px 'DM Sans'!important;letter-spacing:0!important}
+.contract-consent input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#71820d}
+.contract-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid #c8cec5}
+.contract-cancel,.contract-submit{height:44px;padding:0 18px;border:0;font:9px 'DM Mono';letter-spacing:.06em;cursor:pointer}
+.contract-cancel{border:1px solid #bcc5bd;background:transparent;color:#07131c}
+.contract-cancel:hover{background:#e8ede5}
+.contract-submit{display:inline-grid;place-items:center;background:#07131c;color:var(--lime);text-decoration:none}
+.contract-submit:hover{background:#1a2d35}
+.contract-success{padding:52px 32px;text-align:center}
+.contract-success-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 22px;border-radius:50%;background:var(--lime);font-size:28px}
+.contract-success h2{margin:10px 0 14px;font:700 28px 'Orbitron',sans-serif;text-transform:uppercase}
+.contract-success>p:not(.eyebrow){max-width:520px;margin:0 auto 24px;color:#5f6c68;line-height:1.7}
+.contract-success .contract-submit{margin-right:8px}
 .detail-unavailable{
   max-width:650px;
   margin:60px auto;
@@ -558,4 +604,14 @@
   .detail-price-row{align-items:flex-start;flex-direction:column}
   .detail-unavailable{margin:30px auto;padding:26px}
   .ship-contact{padding-right:18px}
+  .contract-dialog{width:calc(100vw - 20px);max-height:calc(100vh - 20px)}
+  .contract-form{padding:22px 18px}
+  .contract-header h2{font-size:21px}
+  .contract-unit{align-items:flex-start;flex-direction:column;gap:8px}
+  .contract-fields{grid-template-columns:1fr}
+  .contract-wide{grid-column:auto}
+  .contract-actions{flex-direction:column-reverse}
+  .contract-cancel,.contract-submit{width:100%}
+  .contract-success{padding:42px 18px}
+  .contract-success .contract-submit{margin:0 0 10px}
 }

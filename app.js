@@ -1,5 +1,3 @@
-const homeNav=document.querySelector('.topbar nav');
-if(homeNav){for(const [href,label] of [['sistema.html','Atlas de mundos'],['solar3d.html','Sistema solar 3D']])if(!homeNav.querySelector(`a[href="${href}"]`)){const link=document.createElement('a');link.href=href;link.textContent=label;homeNav.append(link)}}
 const API_URL = window.ORBITA_API_URL || '';
 const arrivalScreen=document.querySelector('#arrivalScreen'),starfield=document.querySelector('#starfield');
 if(arrivalScreen&&starfield){
