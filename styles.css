@@ -169,12 +169,390 @@
 }
 
 .vehicle-orbiter{
-  position:absolute;z-index:4;top:0;left:0;display:grid;width:30px;height:30px;place-items:center;
-  color:var(--lime);offset-path:ellipse(47% 20% at 50% 50%);offset-rotate:auto;offset-distance:0%;
-  animation:vehicle-orbit 22s linear infinite;filter:drop-shadow(0 0 8px #d9ff55a6);pointer-events:none;
+  position:absolute;
+  z-index:4;
+  top:0;
+  left:0;
+  display:grid;
+  width:30px;
+  height:30px;
+  place-items:center;
+  color:var(--lime);
+  offset-path:ellipse(47% 20% at 50% 50%);
+  offset-rotate:auto;
+  offset-distance:0%;
+  animation:vehicle-orbit 22s linear infinite;
+  filter:drop-shadow(0 0 8px #d9ff55a6);
+  pointer-events:none;
 }
 .vehicle-orbiter svg{width:100%;height:100%;fill:#10232a;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
-.orbiter-satellite{width:25px;height:25px;color:#bceaff;offset-path:ellipse(49% 26% at 50% 50%);animation-duration:31s;animation-direction:reverse;filter:drop-shadow(0 0 8px #8cdcffb3)}
+.orbiter-satellite{
+  width:25px;
+  height:25px;
+  color:#bceaff;
+  offset-path:ellipse(49% 26% at 50% 50%);
+  animation-duration:31s;
+  animation-direction:reverse;
+  filter:drop-shadow(0 0 8px #8cdcffb3);
+}
 .orbiter-satellite svg{fill:none}
 @keyframes vehicle-orbit{to{offset-distance:100%}}
 @media(prefers-reduced-motion:reduce){.vehicle-orbiter{animation:none;offset-path:none;top:17%;left:77%}.orbiter-satellite{top:73%;left:15%}}
+
+/* Mission catalogue */
+.search-section{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(7,19,28,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(7,19,28,.045) 1px,transparent 1px),
+    #efefe7;
+  background-size:48px 48px;
+}
+.search-section::before{
+  content:'CATÁLOGO // ORBITAL';
+  position:absolute;
+  right:-20px;
+  top:48px;
+  color:#07131c0d;
+  font:800 72px/.9 'Orbitron',sans-serif;
+  letter-spacing:.04em;
+  writing-mode:vertical-rl;
+  pointer-events:none;
+}
+.section-head .eyebrow{color:#657676}
+.section-head h2,.how h2{
+  font-family:'Orbitron',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:-.055em;
+  color:#07131c;
+}
+.live{
+  border:1px solid #aeb6ad;
+  padding:9px 11px;
+  background:#f5f5ee;
+}
+.filters{
+  position:relative;
+  z-index:1;
+  padding:18px;
+  border:1px solid #bcc3ba;
+  background:#f7f7ef;
+  box-shadow:12px 12px 0 #07131c08;
+}
+.filters label{
+  color:#52605f;
+  font-size:9px;
+}
+.filters input,.filters select{
+  border:0;
+  border-bottom:1px solid #aeb7af;
+  background:transparent;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+}
+.filters input:focus,.filters select:focus{border-bottom-color:#6c8e14;box-shadow:0 2px 0 #d9ff55}
+.search-btn{
+  font-family:'Orbitron',sans-serif;
+  clip-path:polygon(0 0,92% 0,100% 30%,100% 100%,8% 100%,0 70%);
+}
+.results-top{color:#52605f;font-size:9px}
+.cards{gap:22px}
+.ship-card{
+  position:relative;
+  background:#07131c;
+  color:#edf3ef;
+  border:1px solid #07131c;
+  box-shadow:14px 14px 0 #07131c10;
+  overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.ship-card:hover{
+  transform:translateY(-5px);
+  box-shadow:14px 19px 0 rgba(217,255,85,.16);
+}
+.ship-art{
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 55%,rgba(139,215,218,.26),transparent 32%),
+    linear-gradient(135deg,#1a3540,#091923 72%);
+  border-bottom:1px solid #d9ff5533;
+}
+.ship-art::before{
+  content:'';
+  position:absolute;
+  inset:12px;
+  border:1px solid #a6c7ca21;
+  clip-path:polygon(0 0,28% 0,28% 1px,72% 1px,72% 0,100% 0,100% 100%,76% 100%,76% calc(100% - 1px),24% calc(100% - 1px),24% 100%,0 100%);
+}
+.ship-art::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:24px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#d9ff5566,transparent);
+}
+.ship-art svg{
+  position:absolute;
+  z-index:1;
+  width:88%;
+  height:82%;
+  left:6%;
+  bottom:2%;
+  filter:drop-shadow(0 16px 12px rgba(0,0,0,.45));
+  transition:transform .35s;
+}
+.ship-card:hover .ship-art svg{transform:scale(1.035) translateY(-3px)}
+.sector-tag{
+  position:absolute;
+  z-index:2;
+  top:20px;
+  left:20px;
+  color:var(--lime);
+  background:#07131cda;
+  border-left:2px solid var(--lime);
+  padding:8px 10px;
+  font:8px 'DM Mono';
+  letter-spacing:.09em;
+}
+.ship-code{
+  position:absolute;
+  z-index:2;
+  right:18px;
+  bottom:12px;
+  color:#91aaa9;
+  font:8px 'DM Mono';
+  letter-spacing:.12em;
+}
+.ship-card .card-body{padding:22px}
+.ship-card .card-title{align-items:flex-start}
+.ship-card .card-title small{
+  display:block;
+  margin-bottom:7px;
+  color:#91aaa9;
+  font:8px 'DM Mono';
+  letter-spacing:.14em;
+}
+.ship-card .card-title h3{
+  font:700 21px 'Orbitron',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:-.02em;
+  color:#fff;
+}
+.ship-card .year{
+  color:var(--lime);
+  border:1px solid #d9ff5540;
+  padding:6px 8px;
+  font-family:'DM Mono';
+}
+.ship-card .specs{
+  color:#a9bab7;
+  font:9px 'DM Mono';
+  letter-spacing:.03em;
+  border-top:1px solid #b7c5c222;
+  padding-top:14px;
+}
+.ship-card .price-row{
+  border-top:1px solid #b7c5c222;
+  align-items:center;
+}
+.ship-card .price-row small{color:#829492;font-size:8px}
+.ship-card .price-row strong{font-family:'Orbitron',sans-serif;font-size:17px;color:#fff}
+.ship-card .price-row a{
+  color:var(--lime);
+  border:1px solid #d9ff5540;
+  padding:10px;
+  transition:.2s;
+}
+.ship-card .price-row a:hover{background:var(--lime);color:#07131c}
+
+@media(max-width:850px){
+  .search-section::before{display:none}
+  .ship-art{height:205px}
+}
+@media(max-width:560px){
+  .filters{grid-template-columns:1fr}
+  .filters label:nth-child(3){grid-column:auto}
+  .search-btn{grid-column:auto}
+  .section-head h2{font-size:31px}
+  .ship-art{height:220px}
+  .ship-card .price-row strong{font-size:15px}
+}
+
+.ship-card-link{display:block;color:inherit;text-decoration:none}
+.ship-card-link:focus-visible,.ship-contact:focus-visible,.detail-contact:focus-visible,.back-to-catalog:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.ship-card .detail-prompt{
+  display:flex;
+  justify-content:space-between;
+  margin:2px 0 16px;
+  color:var(--lime);
+  font:9px 'DM Mono';
+  letter-spacing:.08em;
+}
+.ship-contact{
+  display:block;
+  padding:13px 22px;
+  border-top:1px solid #b7c5c222;
+  color:#aab8b3;
+  text-align:right;
+  text-decoration:none;
+  font:9px 'DM Mono';
+  letter-spacing:.07em;
+}
+.ship-contact:hover{color:var(--lime)}
+.ship-detail-main{
+  min-height:calc(100vh - 172px);
+  padding:42px 9vw 88px;
+  background:
+    linear-gradient(rgba(7,19,28,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(7,19,28,.045) 1px,transparent 1px),
+    #efefe7;
+  background-size:48px 48px;
+}
+.back-to-catalog{
+  display:inline-block;
+  margin-bottom:28px;
+  color:#607171;
+  text-decoration:none;
+  font:10px 'DM Mono';
+  letter-spacing:.08em;
+}
+.back-to-catalog:hover{color:#07131c}
+.detail-loading{padding:80px 0;color:#657676;font:10px 'DM Mono';letter-spacing:.15em}
+.ship-detail{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  min-height:540px;
+  border:1px solid #bec5bc;
+  background:#f7f7ef;
+  box-shadow:18px 18px 0 #07131c0c;
+}
+.detail-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:480px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center,rgba(139,215,218,.26),transparent 40%),
+    linear-gradient(135deg,#1a3540,#091923 72%);
+}
+.detail-visual::before{
+  content:'';
+  position:absolute;
+  inset:20px;
+  border:1px solid #a6c7ca30;
+  background-image:
+    linear-gradient(#a6c7ca16 1px,transparent 1px),
+    linear-gradient(90deg,#a6c7ca16 1px,transparent 1px);
+  background-size:42px 42px;
+}
+.detail-visual svg{
+  position:relative;
+  z-index:1;
+  width:88%;
+  filter:drop-shadow(0 22px 18px rgba(0,0,0,.4));
+}
+.detail-visual .sector-tag{max-width:calc(100% - 40px);overflow-wrap:anywhere}
+.detail-coordinate{
+  position:absolute;
+  z-index:1;
+  right:22px;
+  bottom:22px;
+  color:#91aaa9;
+  font:9px 'DM Mono';
+  letter-spacing:.1em;
+}
+.detail-information{padding:48px clamp(24px,4vw,58px)}
+.detail-information .eyebrow{color:#607676}
+.detail-manufacturer{
+  margin:32px 0 8px;
+  color:#687c7a;
+  font:10px 'DM Mono';
+  letter-spacing:.2em;
+}
+.detail-information h1,.detail-unavailable h1{
+  margin:0 0 17px;
+  color:#07131c;
+  font:700 clamp(32px,4vw,52px)/1.08 'Orbitron',sans-serif;
+  letter-spacing:-.06em;
+  text-transform:uppercase;
+}
+.detail-description{
+  color:#5f6c68;
+  font-size:14px;
+  line-height:1.75;
+}
+.detail-specs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin-top:30px;
+  border-top:1px solid #c8cec5;
+}
+.detail-specs>div{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-height:80px;
+  padding:15px 10px 12px 0;
+  border-bottom:1px solid #c8cec5;
+}
+.detail-specs>div:nth-child(odd){border-right:1px solid #c8cec5}
+.detail-specs>div:nth-child(even){padding-left:16px}
+.detail-specs span,.detail-mission>span,.detail-price-row small{
+  color:#788681;
+  font:8px 'DM Mono';
+  letter-spacing:.1em;
+}
+.detail-specs strong{color:#14252a;font:500 12px 'DM Sans'}
+.detail-mission{margin-top:24px}
+.detail-mission p{margin:9px 0 0;color:#5f6c68;font-size:12px;line-height:1.65}
+.detail-price-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:18px;
+  margin-top:25px;
+  padding-top:18px;
+  border-top:1px solid #c8cec5;
+}
+.detail-price-row small{display:block;margin-bottom:8px}
+.detail-price-row strong{color:#07131c;font:700 clamp(17px,2vw,24px) 'Orbitron',sans-serif}
+.detail-contact{
+  display:inline-block;
+  padding:13px 14px;
+  background:#07131c;
+  color:var(--lime);
+  text-decoration:none;
+  font:9px 'DM Mono';
+  letter-spacing:.05em;
+  transition:background .2s,color .2s;
+}
+.detail-contact:hover{background:var(--lime);color:#07131c}
+.detail-unavailable{
+  max-width:650px;
+  margin:60px auto;
+  padding:42px;
+  border:1px solid #bec5bc;
+  background:#f7f7ef;
+}
+.detail-unavailable h1{margin-top:22px}
+.detail-unavailable>p:not(.eyebrow){color:#5f6c68;line-height:1.7}
+@media(max-width:850px){
+  .ship-detail{grid-template-columns:1fr}
+  .detail-visual{min-height:380px}
+  .detail-information{padding:36px 7vw}
+}
+@media(max-width:560px){
+  .ship-detail-main{padding:28px 5vw 58px}
+  .detail-visual{min-height:290px}
+  .detail-information{padding:28px 6vw}
+  .detail-manufacturer{margin-top:24px}
+  .detail-price-row{align-items:flex-start;flex-direction:column}
+  .detail-unavailable{margin:30px auto;padding:26px}
+  .ship-contact{padding-right:18px}
+}
