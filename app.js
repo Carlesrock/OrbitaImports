@@ -1,11 +1,17 @@
+const homeNav=document.querySelector('.topbar nav');
+if(homeNav){for(const [href,label] of [['sistema.html','Atlas de mundos'],['solar3d.html','Sistema solar 3D']])if(!homeNav.querySelector(`a[href="${href}"]`)){const link=document.createElement('a');link.href=href;link.textContent=label;homeNav.append(link)}}
 const API_URL = window.ORBITA_API_URL || '';
 const arrivalScreen=document.querySelector('#arrivalScreen'),starfield=document.querySelector('#starfield');
 if(arrivalScreen&&starfield){
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reducedMotion)for(let i=0;i<100;i++){const star=document.createElement('span'),angle=Math.random()*360;star.className='light-streak';star.style.setProperty('--angle',`${angle}deg`);star.style.setProperty('--travel',`${40+Math.random()*65}vmax`);star.style.setProperty('--length',`${18+Math.random()*52}px`);star.style.setProperty('--delay',`${Math.random()*.35}s`);star.style.setProperty('--duration',`${1.1+Math.random()*.7}s`);starfield.append(star)}
- const finishArrival=()=>{arrivalScreen.classList.add('is-leaving');window.setTimeout(()=>arrivalScreen.remove(),750)};
- document.querySelector('#skipArrival').addEventListener('click',finishArrival);
- window.setTimeout(finishArrival,reducedMotion?800:3200);
+ if(!document.documentElement.classList.contains('show-arrival'))arrivalScreen.remove();
+ else{
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reducedMotion)for(let i=0;i<100;i++){const star=document.createElement('span'),angle=Math.random()*360;star.className='light-streak';star.style.setProperty('--angle',`${angle}deg`);star.style.setProperty('--travel',`${40+Math.random()*65}vmax`);star.style.setProperty('--length',`${18+Math.random()*52}px`);star.style.setProperty('--delay',`${Math.random()*.35}s`);star.style.setProperty('--duration',`${1.1+Math.random()*.7}s`);starfield.append(star)}
+  const finishArrival=()=>{arrivalScreen.classList.add('is-leaving');window.setTimeout(()=>arrivalScreen.remove(),750)};
+  document.querySelector('#skipArrival').addEventListener('click',finishArrival);
+  window.addEventListener('pagehide',()=>arrivalScreen.remove(),{once:true});
+  window.setTimeout(finishArrival,reducedMotion?800:3200);
+ }
 }
 const sampleCars = window.ORBITA_SHIPS;
 const form=document.querySelector('#searchForm'),results=document.querySelector('#results'),count=document.querySelector('#resultCount'),note=document.querySelector('#apiNote'),caption=document.querySelector('#globeCaption');

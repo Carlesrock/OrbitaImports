@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#03060d"><title>ORBITA — Sistema solar 3D</title>
+  <link rel="stylesheet" href="solar3d.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body class="solar3d-page">
+  <div class="solar3d-shell">
+    <header class="solar3d-topbar"><a class="solar3d-brand" href="index.html"><span class="brand-mark">O</span> ORBITA <i>/</i> SOLAR SYSTEM</a><div class="solar3d-live"><span></span> LIVE ORBITAL SIMULATION</div><a class="solar3d-exit" href="index.html">VOLVER A ORBITA <b>↗</b></a></header>
+    <main class="universe">
+      <div id="spaceCanvas" class="space-canvas" aria-label="Simulación tridimensional interactiva del sistema solar"></div>
+      <div class="universe-vignette"></div><div class="universe-grain"></div>
+      <section class="intro-overlay" id="introOverlay"><p class="solar-kicker"><span></span> ARCHIVO CELESTE · VÍA LÁCTEA</p><h1>Nuestro<br><em>Sistema Solar.</em></h1><p class="intro-copy">Ocho mundos orbitan nuestra estrella. Elige un planeta y emprende el viaje.</p><div class="control-hint"><span>CLICK</span> EXPLORAR <i>·</i> <span>ARRASTRAR</span> ROTAR CÁMARA <i>·</i> <span>RUEDA</span> ZOOM</div></section>
+      <div class="planet-tooltip" id="planetTooltip" aria-live="polite"></div>
+      <div class="loading-state" id="loadingState"><span class="loading-ring"></span><p>CONSTRUYENDO EL UNIVERSO</p><small>GENERANDO CARTOGRAFÍA PLANETARIA</small></div>
+      <div class="webgl-error" id="webglError" hidden></div>
+      <section class="planet-panel" id="planetPanel" aria-live="polite" hidden>
+        <div class="panel-kicker"><span class="panel-pulse"></span> OBSERVACIÓN CERCANA <span id="planetIndex">PLANETA 03 / 08</span></div>
+        <div class="panel-title-row"><div><p class="planet-type" id="planetType">PLANETA TERRESTRE</p><h2 id="planetName">Tierra</h2></div><span class="planet-symbol" id="planetSymbol">⊕</span></div>
+        <p class="planet-description" id="planetDescription"></p>
+        <dl class="planet-facts"><div><dt>DIÁMETRO</dt><dd id="planetDiameter">12.742 km</dd></div><div><dt>DISTANCIA AL SOL</dt><dd id="planetDistance">149,6 M km</dd></div><div><dt>TEMPERATURA MEDIA</dt><dd id="planetTemperature">+15 °C</dd></div></dl>
+        <button class="return-solar" id="returnSolar"><span>←</span> VOLVER AL SISTEMA SOLAR</button>
+        <p class="panel-footnote">La simulación mantiene el movimiento orbital durante el viaje.</p>
+      </section>
+      <div class="planet-nameplate" id="planetNameplate"><span>ACERCAMIENTO COMPLETADO</span><strong id="nameplateName">TIERRA</strong></div>
+      <div class="system-readout"><span>HELIOCENTRIC VIEW / SOL-01</span><span id="cameraReadout">CAM 01 · SISTEMA COMPLETO</span></div>
+      <nav class="planet-strip" id="planetStrip" aria-label="Seleccionar planeta"><button data-planet="mercury"><i class="planet-dot mercury-dot"></i><span>Mercurio</span></button><button data-planet="venus"><i class="planet-dot venus-dot"></i><span>Venus</span></button><button data-planet="earth"><i class="planet-dot earth-dot"></i><span>Tierra</span></button><button data-planet="mars"><i class="planet-dot mars-dot"></i><span>Marte</span></button><button data-planet="jupiter"><i class="planet-dot jupiter-dot"></i><span>Júpiter</span></button><button data-planet="saturn"><i class="planet-dot saturn-dot"></i><span>Saturno</span></button><button data-planet="uranus"><i class="planet-dot uranus-dot"></i><span>Urano</span></button><button data-planet="neptune"><i class="planet-dot neptune-dot"></i><span>Neptuno</span></button></nav>
+    </main>
+  </div>
+  <script type="module" src="solar3d.js"></script>
+</body>
+</html>
