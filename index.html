@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07131c"><title>ORBITA — Coches de importación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">IMPORTACIÓN INTELIGENTE</span></a><nav><a href="#buscar">Explorar coches</a><a href="#como-funciona">Cómo funciona</a></nav><a class="contact" href="mailto:hola@orbita-auto.example">Hablemos <span>↗</span></a></header>
+  <main id="inicio">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> TU PRÓXIMO COCHE, EN ÓRBITA</p><h1>Encuentra tu coche<br>al otro lado <em>del mapa.</em></h1><p class="lead">Explora vehículos seleccionados en Europa y descubre cuánto cuesta traerlos a casa.</p><a class="scroll-link" href="#buscar"><span>↓</span> EXPLORAR INVENTARIO</a></div>
+      <div class="globe-wrap" id="globeWrap"><div class="glow"></div><canvas id="globe" aria-label="Globo interactivo: arrastra para girar"></canvas><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="pin pin-eu"><b>●</b><span>EUROPA</span></div><div class="pin pin-es"><b>●</b><span>ESPAÑA</span></div><div class="globe-label"><span>EXPLORA SIN FRONTERAS</span><strong id="globeCaption">Europa → España</strong></div><div class="drag-hint">↔ ARRASTRA PARA GIRAR</div></div>
+      <div class="hero-note"><span>01 — 04</span><p>Una selección que cruza<br>fronteras para llegar a ti.</p></div></section>
+    <section class="search-section" id="buscar"><div class="section-head"><div><p class="eyebrow">INVENTARIO INTERNACIONAL</p><h2>Tu búsqueda empieza aquí.</h2></div><span class="live"><i></i> INVENTARIO ACTUALIZADO</span></div>
+      <form class="filters" id="searchForm"><label>MARCA<input name="brand" placeholder="Ej. BMW"></label><label>MODELO<input name="model" placeholder="Ej. Serie 3"></label><label>PAÍS<select name="country"><option value="">Todos los países</option><option>Alemania</option><option>Francia</option><option>Italia</option><option>Países Bajos</option></select></label><label>PRECIO MÁXIMO<input name="maxPrice" type="number" min="0" placeholder="€ Sin límite"></label><button class="search-btn" type="submit">BUSCAR <span>↗</span></button></form>
+      <div class="results-top"><p id="resultCount">Cargando vehículos…</p><span>PRECIOS EN EUR · IMPORTACIÓN ESTIMADA</span></div><div class="cards" id="results"></div><p class="api-note" id="apiNote"></p>
+    </section>
+    <section class="how" id="como-funciona"><p class="eyebrow">DE ORIGEN A DESTINO</p><h2>La distancia, resuelta.</h2><div class="steps"><article><span>01</span><h3>Encuentra</h3><p>Filtra por marca, modelo, país y presupuesto.</p></article><article><span>02</span><h3>Compara</h3><p>Consulta kilometraje, año y precio de cada opción.</p></article><article><span>03</span><h3>Importa</h3><p>Contacta para revisar transporte, trámites y coste final.</p></article></div></section>
+  </main><footer><a class="brand" href="#inicio"><span class="brand-mark">O</span> ORBITA</a><span>Proyecto educativo · Datos de demostración</span><span>© 2026 ORBITA AUTO</span></footer><script src="app.js"></script>
+</body></html>

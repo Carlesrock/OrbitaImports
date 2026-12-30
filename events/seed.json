@@ -1,0 +1,10 @@
+{
+  "CarsTable": [
+    {"PutRequest":{"Item":{"id":{"S":"de-bmw-320d"},"brand":{"S":"BMW"},"model":{"S":"Serie 3 320d Touring"},"year":{"N":"2021"},"country":{"S":"Alemania"},"city":{"S":"Múnich"},"price":{"N":"26800"},"km":{"N":"58400"},"fuel":{"S":"Diésel"},"color":{"S":"#9fa9aa"}}}},
+    {"PutRequest":{"Item":{"id":{"S":"nl-volvo-v60"},"brand":{"S":"Volvo"},"model":{"S":"V60 T6 Recharge"},"year":{"N":"2022"},"country":{"S":"Países Bajos"},"city":{"S":"Ámsterdam"},"price":{"N":"34900"},"km":{"N":"39100"},"fuel":{"S":"Híbrido"},"color":{"S":"#728c9a"}}}},
+    {"PutRequest":{"Item":{"id":{"S":"it-alfa-giulia"},"brand":{"S":"Alfa Romeo"},"model":{"S":"Giulia Veloce"},"year":{"N":"2020"},"country":{"S":"Italia"},"city":{"S":"Milán"},"price":{"N":"31500"},"km":{"N":"47200"},"fuel":{"S":"Gasolina"},"color":{"S":"#8b3840"}}}},
+    {"PutRequest":{"Item":{"id":{"S":"fr-peugeot-508"},"brand":{"S":"Peugeot"},"model":{"S":"508 SW GT"},"year":{"N":"2023"},"country":{"S":"Francia"},"city":{"S":"Lyon"},"price":{"N":"28900"},"km":{"N":"26300"},"fuel":{"S":"Diésel"},"color":{"S":"#788888"}}}},
+    {"PutRequest":{"Item":{"id":{"S":"de-porsche-macan"},"brand":{"S":"Porsche"},"model":{"S":"Macan S"},"year":{"N":"2021"},"country":{"S":"Alemania"},"city":{"S":"Stuttgart"},"price":{"N":"52900"},"km":{"N":"61800"},"fuel":{"S":"Gasolina"},"color":{"S":"#303c42"}}}},
+    {"PutRequest":{"Item":{"id":{"S":"it-fiat-500e"},"brand":{"S":"Fiat"},"model":{"S":"500e La Prima"},"year":{"N":"2022"},"country":{"S":"Italia"},"city":{"S":"Turín"},"price":{"N":"21900"},"km":{"N":"18800"},"fuel":{"S":"Eléctrico"},"color":{"S":"#d2b88a"}}}}
+  ]
+}

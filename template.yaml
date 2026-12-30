@@ -1,0 +1,46 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ORBITA coche importacion demo
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref CarsTable
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      WebsiteConfiguration: {IndexDocument: index.html}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: false, IgnorePublicAcls: false, BlockPublicPolicy: false, RestrictPublicBuckets: false}
+  SitePolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: '*', Action: s3:GetObject, Resource: !Sub '${SiteBucket.Arn}/*'}]
+  CarsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  CarsApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors: "'https://*'"
+  CarsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: app.handler
+      Policies: [{DynamoDBReadPolicy: {TableName: !Ref CarsTable}}]
+      Events:
+        Search: {Type: Api, Properties: {RestApiId: !Ref CarsApi, Path: /cars, Method: get}}
+Outputs:
+  WebsiteURL: {Value: !Sub 'http://${SiteBucket}.s3-website-${AWS::Region}.amazonaws.com'}
+  ApiURL: {Value: !Sub 'https://${CarsApi}.execute-api.${AWS::Region}.amazonaws.com/prod/cars'}
+  BucketName: {Value: !Ref SiteBucket}
