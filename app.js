@@ -246,8 +246,7 @@
 
   function showShip(ship) {
     if (!ship) return;
-    selectedShip = ship;
-    updateNameplates(ship);
+    selectShip(ship, { restore: savedConfig?.shipId === ship.id });
     $('#shipDialogManufacturer').textContent = `${ship.brand.toUpperCase()} · ${ship.category.toUpperCase()}`;
     $('#shipDialogTitle').textContent = ship.model;
     $('#shipDialogDescription').textContent = ship.description;
@@ -258,7 +257,6 @@
       ['CAPACIDAD', ship.passengers],
       ['PROPULSIÓN', ship.fuel]
     ].map(([label, value]) => `<div><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('');
-    emitShip(ship, { color: ship.color });
     openDialog($('#shipDialog'));
   }
 
@@ -385,7 +383,7 @@
     $('#configurador').scrollIntoView({ behavior: 'smooth' });
   });
   $('#shipDialogAdd').addEventListener('click', () => {
-    addToCart(selectedShip, normalizeOptions({ color: selectedShip.color }, selectedShip));
+    addToCart(selectedShip, getCurrentOptions());
     closeDialog($('#shipDialog'));
   });
 

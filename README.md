@@ -14,13 +14,13 @@ Abre `http://localhost:8000`. Three.js y las tipografías se cargan desde sus CD
 
 ## Experiencia
 
-- Explora las seis clases de vehículos y filtra por precio, fabricante, velocidad y capacidad.
+- Explora las siete clases de vehículos y filtra por precio, fabricante, velocidad y capacidad.
 - Abre una ficha 3D, gira la nave con el ratón o el tacto y usa la rueda para acercarte.
 - Configura color, motor, combustible, interior, asientos, navegación, iluminación y accesorios.
 - Guarda una configuración para añadirla al carrito. El carrito se conserva en `localStorage`.
 - Prueba los códigos `ORBITA2150` (10 %) y `FIRSTFLIGHT` (5 %) y finaliza la compra simulada.
 
-La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d.js`. El visualizador 3D genera las naves mediante geometrías de Three.js; no necesita modelos externos.
+La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d.js`. El visualizador 3D genera una silueta distinta para cada clase mediante geometrías de Three.js. Incluye el cohete reutilizable Asterion R-9, de morro redondeado y nueve motores; no necesita modelos externos.
 
 ## Despliegue estático en AWS
 

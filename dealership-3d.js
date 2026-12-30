@@ -5,10 +5,12 @@ const defaultHull = '#d9e3e5';
 const sceneStars = [];
 const tempColor = new THREE.Color();
 
-function makeSpaceship(color = defaultHull) {
+function makeSpaceship(shipData = {}, color = shipData.color || defaultHull) {
   const ship = new THREE.Group();
+  const category = shipData.category || 'Naves personales';
   const hullMaterial = new THREE.MeshStandardMaterial({ color, metalness: 0.82, roughness: 0.24 });
   const darkMaterial = new THREE.MeshStandardMaterial({ color: '#152634', metalness: 0.74, roughness: 0.32 });
+  const panelMaterial = new THREE.MeshStandardMaterial({ color: '#24536a', metalness: 0.48, roughness: 0.3, emissive: '#102d48', emissiveIntensity: 0.4 });
   const accentMaterial = new THREE.MeshStandardMaterial({ color: '#74eaff', emissive: '#26bce8', emissiveIntensity: 2.1, metalness: 0.35, roughness: 0.2 });
   const engineMaterial = new THREE.MeshStandardMaterial({ color: '#59dfff', emissive: '#168db4', emissiveIntensity: 2.4, transparent: true, opacity: 0.9 });
   const hullParts = [];
@@ -23,6 +25,123 @@ function makeSpaceship(color = defaultHull) {
     ship.add(mesh);
     if (isHull) hullParts.push(mesh);
     return mesh;
+  }
+
+  function finish() {
+    ship.userData.hullParts = hullParts;
+    return ship;
+  }
+
+  if (category === 'Cohetes reutilizables') {
+    addMesh(new THREE.CylinderGeometry(0.49, 0.55, 3.7, 28, 1), hullMaterial, [0, 0.08, 0], [0, 0, 0], [1, 1, 1], true);
+    addMesh(new THREE.SphereGeometry(0.5, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), hullMaterial, [0, 1.93, 0], [0, 0, 0], [1, 1, 1], true);
+    addMesh(new THREE.CylinderGeometry(0.55, 0.58, 0.78, 28), darkMaterial, [0, -2.16, 0]);
+    addMesh(new THREE.CylinderGeometry(0.57, 0.57, 0.08, 28), hullMaterial, [0, -1.71, 0], [0, 0, 0], [1, 1, 1], true);
+
+    for (const y of [1.13, 0.24, -0.76, -1.62]) {
+      addMesh(new THREE.TorusGeometry(0.505, 0.025, 6, 32), darkMaterial, [0, y, 0], [Math.PI / 2, 0, 0]);
+    }
+
+    for (const side of [-1, 1]) {
+      addMesh(new THREE.BoxGeometry(0.12, 0.58, 0.08), darkMaterial, [side * 0.59, -1.48, 0]);
+      addMesh(new THREE.BoxGeometry(0.08, 0.48, 0.12), darkMaterial, [0, -1.48, side * 0.59]);
+    }
+
+    for (const y of [0.46, 0.16, -0.14]) {
+      for (const x of [-0.16, 0, 0.16]) {
+        addMesh(new THREE.SphereGeometry(0.045, 10, 8), panelMaterial, [x, y, 0.494], [0, 0, 0], [1, 1, 0.38]);
+      }
+    }
+
+    for (const x of [-0.3, 0, 0.3]) {
+      for (const z of [-0.3, 0, 0.3]) {
+        addMesh(new THREE.CylinderGeometry(0.072, 0.13, 0.27, 12, 1, true), darkMaterial, [x, -2.63, z]);
+        addMesh(new THREE.CylinderGeometry(0.067, 0.09, 0.035, 12), engineMaterial, [x, -2.77, z]);
+        addMesh(new THREE.ConeGeometry(0.085, 0.34, 10), engineMaterial, [x, -2.93, z], [Math.PI, 0, 0], [1, 1, 1]);
+      }
+    }
+
+    for (const x of [-0.27, 0, 0.27]) {
+      for (const y of [-1.98, -2.17, -2.36]) {
+        addMesh(new THREE.CylinderGeometry(0.068, 0.095, 0.13, 12, 1, true), darkMaterial, [x, y, 0.51], [Math.PI / 2, 0, 0]);
+        addMesh(new THREE.TorusGeometry(0.075, 0.014, 6, 16), engineMaterial, [x, y, 0.58]);
+        addMesh(new THREE.CircleGeometry(0.052, 12), engineMaterial, [x, y, 0.581]);
+      }
+    }
+
+    const rocketGlow = new THREE.PointLight('#55dfff', 3.4, 5);
+    rocketGlow.position.set(0, -2.8, 0);
+    ship.add(rocketGlow);
+    return finish();
+  }
+
+  if (category === 'Naves deportivas') {
+    addMesh(new THREE.CylinderGeometry(0.32, 0.42, 4.1, 14), hullMaterial, [-0.05, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.ConeGeometry(0.42, 1.2, 14), hullMaterial, [2.55, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.SphereGeometry(0.34, 18, 12), panelMaterial, [0.95, 0.14, 0], [0, 0, -0.08], [0.8, 0.52, 0.82]);
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Shape();
+      wing.moveTo(-1.7, side * 0.18);
+      wing.lineTo(-0.2, side * 0.42);
+      wing.lineTo(1.55, side * 0.16);
+      wing.lineTo(0.12, side * 0.04);
+      wing.closePath();
+      addMesh(new THREE.ShapeGeometry(wing), hullMaterial, [-0.12, side * 0.38, side * 0.12], [0, 0, 0], [1, 1, 0.5], true);
+      addMesh(new THREE.CylinderGeometry(0.14, 0.22, 0.65, 12, 1, true), darkMaterial, [-2.22, 0.08, side * 0.28], [0, 0, Math.PI / 2]);
+      addMesh(new THREE.CylinderGeometry(0.1, 0.17, 0.08, 12), engineMaterial, [-2.6, 0.08, side * 0.28], [0, 0, Math.PI / 2]);
+    }
+    return finish();
+  }
+
+  if (category === 'Vehículos de exploración') {
+    addMesh(new THREE.CylinderGeometry(0.42, 0.54, 4.1, 14), hullMaterial, [0.1, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.ConeGeometry(0.46, 0.95, 14), hullMaterial, [2.55, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.BoxGeometry(1.65, 0.85, 0.075), panelMaterial, [-0.25, 1.16, 0]);
+    addMesh(new THREE.BoxGeometry(1.65, 0.85, 0.075), panelMaterial, [-0.25, -1.16, 0]);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i += 1) {
+        addMesh(new THREE.BoxGeometry(0.025, 0.78, 0.025), accentMaterial, [-0.94 + i * 0.46, side * 1.16, 0.05]);
+      }
+    }
+    addMesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 8), darkMaterial, [-1.25, 0.76, 0], [0, 0, 0]);
+    addMesh(new THREE.SphereGeometry(0.4, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hullMaterial, [-1.25, 1.2, 0], [0, 0, Math.PI], [1, 1, 0.25], true);
+    addMesh(new THREE.SphereGeometry(0.32, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), accentMaterial, [-1.25, 1.2, 0.08], [0, 0, Math.PI], [1, 1, 0.25]);
+    return finish();
+  }
+
+  if (category === 'Vehículos de carga') {
+    addMesh(new THREE.CylinderGeometry(0.43, 0.62, 3.3, 12), hullMaterial, [1.2, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.ConeGeometry(0.46, 0.85, 12), hullMaterial, [3.25, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    for (const [x, y, z] of [[-0.65, 0.7, 0], [-0.65, -0.7, 0], [-1.75, 0, 0]]) {
+      addMesh(new THREE.BoxGeometry(1.15, 1.05, 1.22), darkMaterial, [x, y, z]);
+      addMesh(new THREE.BoxGeometry(0.88, 0.025, 1.24), hullMaterial, [x, y + 0.12, z], [0, 0, 0], [1, 1, 1], true);
+      addMesh(new THREE.BoxGeometry(0.025, 0.88, 1.24), accentMaterial, [x + 0.15, y, z]);
+    }
+    addMesh(new THREE.CylinderGeometry(0.28, 0.38, 0.65, 12, 1, true), darkMaterial, [-2.45, 0, 0], [0, 0, Math.PI / 2]);
+    return finish();
+  }
+
+  if (category === 'Naves de lujo' || category === 'Transportes interplanetarios') {
+    const transport = category === 'Transportes interplanetarios';
+    const bodyLength = transport ? 5.3 : 4.8;
+    addMesh(new THREE.CylinderGeometry(transport ? 0.64 : 0.54, transport ? 0.82 : 0.72, bodyLength, 18), hullMaterial, [-0.1, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.ConeGeometry(transport ? 0.66 : 0.55, 1.05, 18), hullMaterial, [transport ? 3.08 : 2.82, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
+    addMesh(new THREE.BoxGeometry(transport ? 3.25 : 2.45, transport ? 0.72 : 0.52, transport ? 1.02 : 0.76), darkMaterial, [-0.35, 0, 0]);
+    addMesh(new THREE.SphereGeometry(0.52, 18, 12), panelMaterial, [1.02, 0.15, 0], [0, 0, 0], [0.9, 0.58, 0.82]);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < (transport ? 6 : 5); i += 1) {
+        addMesh(new THREE.SphereGeometry(0.075, 10, 8), accentMaterial, [0.8 - i * 0.55, side * (transport ? 0.49 : 0.38), 0.2], [0, 0, 0], [1, 0.75, 0.6]);
+      }
+      if (transport) {
+        addMesh(new THREE.BoxGeometry(1.8, 0.16, 0.95), hullMaterial, [-0.8, side * 0.72, 0], [0, 0, side * 0.06], [1, 1, 1], true);
+      } else {
+        addMesh(new THREE.BoxGeometry(1.25, 0.08, 0.5), hullMaterial, [-0.55, side * 0.78, 0], [0, 0, side * 0.08], [1, 1, 1], true);
+      }
+    }
+    for (const z of [-0.25, 0.25]) {
+      addMesh(new THREE.CylinderGeometry(0.18, 0.25, 0.65, 12, 1, true), darkMaterial, [-2.9, 0, z], [0, 0, Math.PI / 2]);
+    }
+    return finish();
   }
 
   addMesh(new THREE.CylinderGeometry(0.48, 0.7, 3.6, 12, 1), hullMaterial, [-0.05, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
@@ -77,7 +196,7 @@ function makeStars(scene, count = 620) {
   sceneStars.push(stars);
 }
 
-function buildScene(canvas, { hangar = false, interactive = false, scale = 1, transparent = false, stars = 520 } = {}) {
+function buildScene(canvas, { hangar = false, interactive = false, scale = 1, transparent = false, stars = 520, shipData = window.ORBITA_SHIPS?.[0] } = {}) {
   const scene = new THREE.Scene();
   scene.background = transparent ? null : new THREE.Color(hangar ? '#08111c' : '#050b13');
   scene.fog = transparent ? null : new THREE.Fog(hangar ? '#08111c' : '#050b13', 17, 58);
@@ -122,7 +241,7 @@ function buildScene(canvas, { hangar = false, interactive = false, scale = 1, tr
     }
   }
 
-  const ship = makeSpaceship();
+  const ship = makeSpaceship(shipData || {});
   ship.scale.setScalar(scale);
   ship.position.y = hangar ? 0.05 : -0.02;
   scene.add(ship);
@@ -182,16 +301,32 @@ function setShipColor(color) {
   });
 }
 
+function disposeShip(ship) {
+  const geometries = new Set();
+  const materials = new Set();
+  ship.traverse(object => {
+    if (!object.isMesh) return;
+    geometries.add(object.geometry);
+    if (Array.isArray(object.material)) object.material.forEach(material => materials.add(material));
+    else materials.add(object.material);
+  });
+  geometries.forEach(geometry => geometry.dispose());
+  materials.forEach(material => material.dispose());
+}
+
 function setSelectedShip(ship, options = {}) {
   if (!ship) return;
   canvasScenes.forEach(state => {
+    state.scene.remove(state.ship);
+    disposeShip(state.ship);
+    state.ship = makeSpaceship(ship, options.color || ship.color || defaultHull);
     state.ship.scale.setScalar(state.hangar ? 1.08 : state.baseScale);
-    state.ship.rotation.set(0, 0, 0);
+    state.ship.position.y = state.hangar ? 0.05 : -0.02;
+    state.scene.add(state.ship);
     state.targetYaw = 0;
-    state.targetPitch = 0;
+    state.targetPitch = ship.category === 'Cohetes reutilizables' ? -0.62 : 0;
     state.autoYaw = 0;
   });
-  setShipColor(options.color || ship.color || defaultHull);
 }
 
 function animate() {

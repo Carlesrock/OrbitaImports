@@ -70,6 +70,14 @@ window.ORBITA_SHIPS = [
     capacity: 4, passengers: '4 tripulantes · 420 t de carga', mission: 'Carga pesada, construcción orbital y suministro de colonias.',
     description: 'Estructura reforzada y bahía modular de gran capacidad para llevar infraestructura donde más se necesita.',
     color: '#d8a56a'
+  },
+  {
+    id: 'orb-asterion-r9', brand: 'ORBITA LAUNCH SYSTEMS', model: 'Asterion R-9', year: 2150,
+    category: 'Cohetes reutilizables', country: 'Tierra', city: 'Complejo de lanzamiento Kourou',
+    price: 29800000, maxSpeed: 42000, range: '350.000 km', fuel: 'Metano-oxígeno · 9 motores',
+    capacity: 10, passengers: '10 pasajeros · 120 t de carga', mission: 'Lanzamientos orbitales y transporte reutilizable de tripulación y carga.',
+    description: 'Lanzador de varias etapas con morro redondeado, retorno propulsivo y un conjunto de nueve motores para misiones orbitales de alta capacidad.',
+    color: '#d9e3e5'
   }
 ];
 
@@ -78,6 +86,10 @@ window.orbitaShipSvg = function (category, color) {
   const gradientId = `ship-metal-${Math.random().toString(36).slice(2, 10)}`;
   const svg = (body, extra = '') => `<svg viewBox="0 0 420 190" aria-hidden="true" focusable="false"><defs><linearGradient id="${gradientId}" x2="0" y2="1"><stop stop-color="#f0f8f6"/><stop offset="1" stop-color="${tint}"/></linearGradient></defs><g ${extra}>${body.replace(/url\(#ship-metal\)/g, `url(#${gradientId})`)}</g></svg>`;
   const core = `<path fill="url(#ship-metal)" d="M66 103 144 80l51-35 92-8 71 50-42 17-28 33-95 11-71-21z"/><path fill="#dcecf2" d="m190 57 39-30 47 10-24 19z"/><path fill="#132a3c" d="m194 74 52-13 30 14-22 17-67 4z"/><circle cx="221" cy="79" r="8" fill="#70dfff"/><path fill="${tint}" d="m151 101-64 50 85-22zm136 18 67 34-88-18z"/><path fill="#67dfff" d="m85 144-23 13 40-7zm269 5 24 13-38-4z"/>`;
+
+  if (category === 'Cohetes reutilizables') {
+    return svg(`<path fill="${tint}" d="M186 39c0-22 10-34 24-34s24 12 24 34v98h-48z"/><path fill="#eaf4f1" d="M186 39c0-22 10-34 24-34s24 12 24 34z"/><path fill="#16293a" d="M183 118h54v25h-54z"/><path fill="#718997" d="M183 134h54v16h-54z"/><path fill="#b9c9cd" d="M180 60h60v3h-60zm0 49h60v3h-60z"/><g fill="#78e6ff"><circle cx="190" cy="79" r="2"/><circle cx="200" cy="79" r="2"/><circle cx="210" cy="79" r="2"/><circle cx="220" cy="79" r="2"/><circle cx="230" cy="79" r="2"/><circle cx="190" cy="91" r="2"/><circle cx="200" cy="91" r="2"/><circle cx="210" cy="91" r="2"/><circle cx="220" cy="91" r="2"/><circle cx="230" cy="91" r="2"/></g><path fill="${tint}" d="m183 105-18 25 18-6zm54 0 18 25-18-6z"/><g fill="#59dfff"><circle cx="190" cy="156" r="5"/><circle cx="200" cy="156" r="5"/><circle cx="210" cy="156" r="5"/><circle cx="220" cy="156" r="5"/><circle cx="230" cy="156" r="5"/><circle cx="195" cy="168" r="5"/><circle cx="205" cy="168" r="5"/><circle cx="215" cy="168" r="5"/><circle cx="225" cy="168" r="5"/></g><path fill="#78e6ff" d="M198 174h24l-12 13z"/>`);
+  }
 
   if (category === 'Vehículos de carga') {
     return svg(`<path fill="${tint}" d="M39 71h113v79H39z"/><path fill="#16293a" d="M52 84h87v52H52z"/><path fill="#dcecf2" d="M162 85 225 55l107 6 48 34-41 47H218z"/><path fill="#132a3c" d="m232 91 45-18 25 4 22 17-25 16h-62z"/><circle cx="257" cy="95" r="7" fill="#70dfff"/><path fill="#67dfff" d="M33 87H20v43h13zM370 88l30 11v17l-30 12z"/>`);
