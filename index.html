@@ -1,41 +1,121 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07131c"><title>ORBITA — Vehículos espaciales</title>
-  <script>
-    const navigation = window.performance && performance.getEntriesByType
-      ? performance.getEntriesByType('navigation')[0]
-      : null;
-    const sameOriginReferrer = document.referrer && new URL(document.referrer).origin === location.origin;
-    if (!sameOriginReferrer || (navigation && navigation.type === 'reload')) {
-      document.documentElement.classList.add('show-arrival');
-    }
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a12">
+  <meta name="description" content="ORBITA: explora, configura y compra vehículos espaciales para tu próxima misión.">
+  <title>ORBITA — El futuro no tiene límites</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dealership.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
-<body>
-  <div class="arrival-screen" id="arrivalScreen" role="status" aria-label="Preparando el salto espacial">
-    <div class="starfield" id="starfield" aria-hidden="true"></div>
-    <div class="arrival-ring ring-outer" aria-hidden="true"></div>
-    <div class="arrival-ring ring-inner" aria-hidden="true"></div>
-    <div class="arrival-content">
-      <p class="arrival-kicker">TRANSMISIÓN RECIBIDA</p>
-      <span class="arrival-brand" data-text="ORBITA">ORBITA</span>
-      <p class="arrival-message"><span>CANAL 07</span> · PREPARANDO SALTO HIPERESPACIAL</p>
-      <div class="arrival-progress" aria-hidden="true"><span></span></div>
-      <button class="arrival-skip" id="skipArrival" type="button">INGRESAR A LA GALAXIA <span>↗</span></button>
-    </div>
-  </div>
-  <header class="topbar"><a class="brand" href="#inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">MERCADO ESPACIAL</span></a><nav><a href="#buscar">Explorar catálogo</a><a href="solar3d.html">Sistema solar 3D</a><a href="#como-funciona">Cómo funciona</a></nav><a class="contact" href="mailto:hola@orbita-auto.example">Habla con misión <span>↗</span></a></header>
-  <main id="inicio">
-    <section class="hero"><div class="hero-grid" aria-hidden="true"></div><div class="hero-scan" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow"><i></i> TECNOLOGÍA PARA IR MÁS ALLÁ</p><p class="hero-transmission">ARCHIVO DE MISIÓN // 01</p><h1>Tu próximo<br><span>destino está</span> <em>ahí fuera.</em></h1><p class="lead">Cohetes, hábitats orbitales y satélites. Explora vehículos espaciales y encuentra el equipo para tu próxima misión.</p><a class="scroll-link" href="#buscar"><span>↓</span> EXPLORAR CATÁLOGO</a></div>
-      <div class="globe-wrap" id="globeWrap"><div class="glow"></div><canvas id="globe" aria-label="Planeta interactivo: arrastra para girar"></canvas><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><span class="vehicle-orbiter orbiter-rocket" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c-3.1 3-4.4 7.1-4 12l4 3 4-3c.4-4.9-.9-9-4-12Z"/><path d="M8.2 11.5 4.5 14l1.2 4.1 3.2-2M15.8 11.5l3.7 2.5-1.2 4.1-3.2-2M10 19l2 3 2-3M10 8h4"/></svg></span><span class="vehicle-orbiter orbiter-satellite" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 9 6 6m-7-8 4-1 2 2-1 4-4 1-2-2 1-4Zm9 9 3 3m-13-1-3 3m2-18L4 3m17 1-3 3M2 7l4 1M18 16l4 1"/></svg></span></div>
-      <div class="hero-note"><span>01 — 04</span><p>Equipamiento extraordinario<br>para misiones extraordinarias.</p></div></section>
-    <section class="search-section" id="buscar"><div class="section-head"><div><p class="eyebrow">CATÁLOGO DE MISIÓN</p><h2>Encuentra tu próxima nave.</h2></div><span class="live"><i></i> CATÁLOGO ACTUALIZADO</span></div>
-      <form class="filters" id="searchForm"><label>FABRICANTE<input name="brand" placeholder="Ej. ORBITA"></label><label>CLASE DE NAVE<input name="model" placeholder="Ej. Pioneer"></label><label>CATEGORÍA<select name="category"><option value="">Todas las categorías</option><option>Cohetes</option><option>Hábitats</option><option>Satélites</option><option>Naves</option></select></label><label>PRESUPUESTO MÁXIMO<input name="maxPrice" type="number" min="0" placeholder="€ Sin límite"></label><button class="search-btn" type="submit">BUSCAR <span>↗</span></button></form>
-      <div class="results-top"><p id="resultCount">Cargando catálogo…</p><span>PRECIOS DE REFERENCIA · CONSULTA DISPONIBILIDAD</span></div><div class="cards" id="results"></div><p class="api-note" id="apiNote"></p>
+<body class="orbita-store">
+  <header class="store-header">
+    <a class="store-brand" href="#inicio" aria-label="ORBITA, inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">VEHÍCULOS ESPACIALES</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#vehiculos">Vehículos</a><a href="#configurador">Configurador</a><a href="#tecnologia">Tecnología</a><a href="#nosotros">Sobre nosotros</a>
+    </nav>
+    <button class="cart-trigger" id="openCart" type="button" aria-label="Abrir carrito">Carrito <span class="cart-count" id="cartCount">0</span><span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main>
+    <section class="store-hero" id="inicio">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> CONCESIONARIO ESPACIAL · AÑO 2150</p>
+        <h1>EL FUTURO<br>NO TIENE <em>LÍMITES</em></h1>
+        <p class="hero-lead">Descubre una nueva generación de vehículos espaciales. Tu próximo destino está más allá de las estrellas.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#vehiculos">Explorar vehículos <span>↗</span></a><a class="button button-quiet" href="#nosotros">Descubrir ORBITA <span>↓</span></a></div>
+        <div class="hero-caption"><span class="live-dot"></span> NUEVA FRONTERA, NUEVAS POSIBILIDADES <b>·</b> 2150</div>
+      </div>
+      <div class="hero-craft-wrap" aria-label="Nave ORBITA flotando en el espacio">
+        <div class="hero-planet" aria-hidden="true"></div><div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <canvas id="heroCanvas" aria-label="Modelo 3D de una nave espacial girando lentamente"></canvas>
+        <span class="hero-coordinate coordinate-a">ORBITA / NX-01<br>SECTOR 07.24</span><span class="hero-coordinate coordinate-b">PROPULSIÓN<br>ION DRIVE · ONLINE</span>
+      </div>
+      <a class="hero-scroll" href="#vehiculos"><span></span> DESPLAZAR PARA EXPLORAR</a>
+      <div class="hero-index">01 <span>/</span> 06</div>
     </section>
-    <section class="how" id="como-funciona"><p class="eyebrow">DE LA TIERRA A LA ÓRBITA</p><h2>Tu misión comienza aquí.</h2><div class="steps"><article><span>01</span><h3>Explora</h3><p>Descubre cohetes, hábitats y satélites para distintos objetivos.</p></article><article><span>02</span><h3>Compara</h3><p>Revisa capacidades, especificaciones y precio de referencia.</p></article><article><span>03</span><h3>Planifica</h3><p>Contacta con nuestro equipo para definir tu misión y disponibilidad.</p></article></div></section>
-  </main><footer><a class="brand" href="#inicio"><span class="brand-mark">O</span> ORBITA</a><span>Tu mercado de tecnología espacial</span><span>© 2026 ORBITA</span></footer><script src="ships.js"></script><script src="app.js"></script>
-</body></html>
+
+    <section class="trust-strip" aria-label="Ventajas ORBITA"><span>INGENIERÍA INTERPLANETARIA</span><i></i><span>FABRICANTES CERTIFICADOS</span><i></i><span>CONFIGURACIÓN A TU MEDIDA</span><i></i><span>COMPRA SIMULADA · SIN PAGOS REALES</span></section>
+
+    <section class="catalog section-shell" id="vehiculos">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CATÁLOGO DE VEHÍCULOS</p><h2>Tu próxima nave<br><em>te está esperando.</em></h2></div>
+        <p class="section-intro">Desde un salto orbital de fin de semana hasta una expedición en los confines del sistema. Encuentra la nave hecha para tu misión.</p>
+      </div>
+      <form class="catalog-filters" id="filterForm">
+        <label>CLASE DE VEHÍCULO<select name="category" id="filterCategory"><option value="">Todas las clases</option></select></label>
+        <label>FABRICANTE<select name="manufacturer" id="filterManufacturer"><option value="">Todos los fabricantes</option></select></label>
+        <label>PRECIO MÁXIMO <span id="priceLabel">100 M CR</span><input name="maxPrice" id="filterPrice" type="range" min="0" max="100000000" step="1000000" value="100000000"></label>
+        <label>VELOCIDAD MÍNIMA<select name="speed" id="filterSpeed"><option value="0">Cualquier velocidad</option><option value="10000">10.000 km/s</option><option value="25000">25.000 km/s</option><option value="50000">50.000 km/s</option></select></label>
+        <label>TRIPULACIÓN<select name="capacity" id="filterCapacity"><option value="0">Cualquier capacidad</option><option value="2">2+ pasajeros</option><option value="4">4+ pasajeros</option><option value="8">8+ pasajeros</option></select></label>
+        <button class="filter-reset" id="resetFilters" type="button">REINICIAR ↺</button>
+      </form>
+      <div class="catalog-meta"><p id="resultCount" aria-live="polite">Cargando flota…</p><span>PRECIOS EN CRÉDITOS ESPACIALES (CR)</span></div>
+      <div class="ship-grid" id="shipGrid"></div>
+      <p class="catalog-empty" id="emptyResults" hidden>No hay naves con esos filtros. Ajusta la búsqueda para ampliar tu horizonte.</p>
+    </section>
+
+    <section class="showroom" id="showroom">
+      <div class="showroom-copy"><p class="eyebrow">02 / HANGAR DE EXPERIENCIA</p><h2>Más cerca.<br><em>Más allá.</em></h2><p>Recorre cada línea de ingeniería. Arrastra para girar la nave y usa la rueda para acercarte a los detalles.</p><div class="showroom-controls"><span><b>↔</b> GIRAR 360°</span><span><b>⌕</b> ACERCAR / ALEJAR</span></div><button class="button button-outline" id="showroomConfigure" type="button">Configurar nave <span>↗</span></button></div>
+      <div class="viewer-stage" id="viewerStage"><div class="hangar-lights" aria-hidden="true"></div><canvas id="viewerCanvas" aria-label="Nave espacial 3D interactiva. Arrastra para girar y usa la rueda para zoom."></canvas><div class="viewer-nameplate"><span id="viewerManufacturer">ORBITA INDUSTRIES</span><strong id="viewerName">Astra Nova</strong><small id="viewerClass">NAVE PERSONAL · SERIE 2150</small></div><span class="viewer-hint">ARRASTRA PARA EXPLORAR <span>↔</span></span><span class="viewer-focus-ring" aria-hidden="true"></span></div>
+    </section>
+
+    <section class="config-section section-shell" id="configurador">
+      <div class="section-heading config-heading"><div><p class="eyebrow">03 / CONFIGURADOR</p><h2>Hecha a tu <em>medida.</em></h2></div><p class="section-intro">Cada misión es distinta. Define los sistemas y acabados de tu nave; el precio se actualiza al instante.</p></div>
+      <div class="config-layout">
+        <div class="config-preview"><div class="config-preview-top"><span>VISTA EN VIVO · <b id="configShipLabel">ASTRA NOVA</b></span><span class="live-dot"></span></div><div class="config-swatch-art" id="configSwatchArt"><span class="config-preview-orbit"></span><canvas id="configCanvas" aria-label="Vista 3D en vivo de la nave configurada"></canvas><small>PERSONALIZACIÓN ACTIVA · ARRASTRA PARA GIRAR</small></div><div class="config-price"><span>PRECIO CONFIGURADO</span><strong id="configPrice">— CR</strong></div><button class="button button-primary config-add" id="saveConfiguration" type="button">GUARDAR CONFIGURACIÓN <span>↗</span></button><p class="config-save-note" id="configSaveNote" role="status">Guarda tu diseño para añadirlo al carrito cuando quieras.</p></div>
+        <form class="config-controls" id="configForm">
+          <label class="config-field">NAVE<select id="configShip" name="ship"></select></label>
+          <fieldset class="config-field"><legend>COLOR EXTERIOR</legend><div class="color-options">
+            <label><input type="radio" name="color" value="#d9e3e5" checked><span style="--swatch:#d9e3e5" aria-label="Blanco lunar"></span></label>
+            <label><input type="radio" name="color" value="#66c9ff"><span style="--swatch:#66c9ff" aria-label="Azul ion"></span></label>
+            <label><input type="radio" name="color" value="#d8a56a"><span style="--swatch:#d8a56a" aria-label="Cobre solar"></span></label>
+            <label><input type="radio" name="color" value="#b6a1e8"><span style="--swatch:#b6a1e8" aria-label="Violeta nebular"></span></label>
+            <label><input type="radio" name="color" value="#d9ff55"><span style="--swatch:#d9ff55" aria-label="Lima estelar"></span></label>
+          </div></fieldset>
+          <label class="config-field">MOTOR<select name="engine"><option value="standard">Impulso estándar · incluido</option><option value="ion">Ion Drive · +1.400.000 CR</option><option value="fusion">Fusión Helios · +4.500.000 CR</option></select></label>
+          <label class="config-field">CAPACIDAD DE COMBUSTIBLE<select name="fuel"><option value="1">Estándar · incluido</option><option value="1.5">Extendida 1.5× · +1.200.000 CR</option><option value="2">Exploración 2× · +2.800.000 CR</option></select></label>
+          <label class="config-field">INTERIOR<select name="interior"><option value="standard">Cabina funcional · incluido</option><option value="luxury">Órbita premium · +800.000 CR</option><option value="expedition">Expedición técnica · +1.300.000 CR</option></select></label>
+          <label class="config-field">ASIENTOS<select name="seats" id="seatOptions"></select></label>
+          <label class="config-field">NAVEGACIÓN<select name="navigation"><option value="standard">Cartografía estándar · incluido</option><option value="quantum">Navegación cuántica · +900.000 CR</option><option value="tactical">Navegación táctica · +420.000 CR</option></select></label>
+          <label class="config-field">ILUMINACIÓN<select name="lighting"><option value="standard">Luz de misión · incluido</option><option value="aurora">Aurora dinámica · +180.000 CR</option><option value="stealth">Modo espectral · +310.000 CR</option></select></label>
+          <fieldset class="config-field accessories"><legend>ACCESORIOS DE MISIÓN</legend>
+            <label><input type="checkbox" name="accessory" value="shields"><span>Blindaje de meteoritos</span><b>+640.000 CR</b></label>
+            <label><input type="checkbox" name="accessory" value="drone"><span>Drone explorador</span><b>+280.000 CR</b></label>
+            <label><input type="checkbox" name="accessory" value="lab"><span>Laboratorio portátil</span><b>+1.100.000 CR</b></label>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section class="technology" id="tecnologia">
+      <div class="technology-inner"><div><p class="eyebrow">04 / INGENIERÍA DE NUEVA GENERACIÓN</p><h2>El espacio cambió.<br><em>La ingeniería también.</em></h2><p>Diseñadas para viajar más lejos, con precisión, seguridad y el menor impacto posible en cada órbita.</p></div>
+        <div class="tech-grid"><article><span>01</span><b>PROPULSIÓN</b><h3>Impulso eficiente</h3><p>Motores iónicos e híbridos preparados para trayectos de largo alcance.</p></article><article><span>02</span><b>NAVEGACIÓN</b><h3>Rutas inteligentes</h3><p>Cartografía dinámica para cada destino, desde la órbita lunar al espacio profundo.</p></article><article><span>03</span><b>HABITABILIDAD</b><h3>Un hogar en tránsito</h3><p>Sistemas modulares que hacen de cada cabina un espacio seguro y confortable.</p></article></div>
+      </div>
+    </section>
+
+    <section class="about section-shell" id="nosotros"><div class="about-mark" aria-hidden="true">O</div><div class="about-copy"><p class="eyebrow">05 / SOBRE ORBITA</p><h2>Tu siguiente gran viaje<br>empieza con <em>una elección.</em></h2><p>Somos el punto de encuentro entre exploradores y la próxima generación de vehículos espaciales. Seleccionamos naves extraordinarias para que tú decidas hasta dónde llegar.</p><a class="button button-outline" href="#vehiculos">Encuentra tu nave <span>↗</span></a></div><div class="about-stat"><strong>2150</strong><span>EL AÑO DE TU PRÓXIMO DESTINO</span></div></section>
+  </main>
+
+  <footer class="store-footer"><a class="store-brand" href="#inicio"><span class="brand-mark">O</span> ORBITA</a><span>VEHÍCULOS PARA UN UNIVERSO DE POSIBILIDADES</span><span>© 2150 ORBITA · EXPERIENCIA DE COMPRA SIMULADA</span></footer>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle"><div class="cart-panel">
+    <div class="cart-heading"><div><p class="eyebrow">TU PRÓXIMA MISIÓN</p><h2 id="cartTitle">Carrito <span id="cartHeadingCount">(0)</span></h2></div><button class="icon-close" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-promo"><label for="promoCode">CÓDIGO PROMOCIONAL</label><div><input id="promoCode" placeholder="Ej. ORBITA2150" autocomplete="off"><button id="applyPromo" type="button">APLICAR</button></div><p id="promoMessage" role="status"></p></div>
+    <div class="cart-summary"><div><span>SUBTOTAL</span><strong id="cartSubtotal">0 CR</strong></div><div id="discountRow" hidden><span>DESCUENTO</span><strong id="cartDiscount">−0 CR</strong></div><div class="cart-total"><span>TOTAL</span><strong id="cartTotal">0 CR</strong></div></div>
+    <button class="button button-primary checkout-button" id="checkoutButton" type="button">FINALIZAR COMPRA SIMULADA <span>↗</span></button>
+    <p class="simulation-note">Demostración sin cobros ni procesamiento de pagos reales.</p>
+  </div></dialog>
+  <dialog class="success-dialog" id="successDialog"><div class="success-content"><span class="success-star">✦</span><p class="eyebrow">MISIÓN CONFIRMADA · ORBITA</p><h2>¡ENHORABUENA,<br><em>COMANDANTE!</em></h2><p>Tu nuevo vehículo espacial está listo para comenzar su próxima misión.</p><div class="success-reference" id="orderReference"></div><button class="button button-primary" id="finishPurchase" type="button">VOLVER A LA FLOTA <span>↗</span></button><small>Esta compra ha sido simulada. No se ha realizado ningún pago.</small></div></dialog>
+  <dialog class="ship-dialog" id="shipDialog" aria-labelledby="shipDialogTitle"><div class="ship-dialog-panel"><button class="icon-close ship-close" id="closeShipDialog" type="button" aria-label="Cerrar visor">×</button><div class="ship-dialog-stage"><canvas id="detailCanvas" aria-label="Modelo 3D de la nave seleccionada"></canvas><span>MODELO 3D INTERACTIVO · ARRASTRA PARA GIRAR</span></div><div class="ship-dialog-info"><p class="eyebrow" id="shipDialogManufacturer">ORBITA</p><h2 id="shipDialogTitle">Nave espacial</h2><p id="shipDialogDescription"></p><div class="ship-dialog-specs" id="shipDialogSpecs"></div><div class="ship-dialog-actions"><strong id="shipDialogPrice"></strong><button class="button button-outline" id="shipDialogConfigure" type="button">CONFIGURAR</button><button class="button button-primary" id="shipDialogAdd" type="button">AÑADIR AL CARRITO <span>↗</span></button></div></div></div></dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="ships.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="dealership-3d.js"></script>
+</body>
+</html>

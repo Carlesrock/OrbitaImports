@@ -1,24 +1,410 @@
-const API_URL = window.ORBITA_API_URL || '';
-const arrivalScreen=document.querySelector('#arrivalScreen'),starfield=document.querySelector('#starfield');
-if(arrivalScreen&&starfield){
- if(!document.documentElement.classList.contains('show-arrival'))arrivalScreen.remove();
- else{
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reducedMotion)for(let i=0;i<100;i++){const star=document.createElement('span'),angle=Math.random()*360;star.className='light-streak';star.style.setProperty('--angle',`${angle}deg`);star.style.setProperty('--travel',`${40+Math.random()*65}vmax`);star.style.setProperty('--length',`${18+Math.random()*52}px`);star.style.setProperty('--delay',`${Math.random()*.35}s`);star.style.setProperty('--duration',`${1.1+Math.random()*.7}s`);starfield.append(star)}
-  const finishArrival=()=>{arrivalScreen.classList.add('is-leaving');window.setTimeout(()=>arrivalScreen.remove(),750)};
-  document.querySelector('#skipArrival').addEventListener('click',finishArrival);
-  window.addEventListener('pagehide',()=>arrivalScreen.remove(),{once:true});
-  window.setTimeout(finishArrival,reducedMotion?800:3200);
- }
-}
-const sampleCars = window.ORBITA_SHIPS;
-const form=document.querySelector('#searchForm'),results=document.querySelector('#results'),count=document.querySelector('#resultCount'),note=document.querySelector('#apiNote');
-function render(cars){count.textContent=`${cars.length} UNIDAD${cars.length===1?'':'ES'} DISPONIBLE${cars.length===1?'':'S'}`;results.innerHTML=cars.length?cars.map(c=>`<article class="ship-card"><a class="ship-card-link" href="nave.html?id=${encodeURIComponent(c.id)}" aria-label="Ver ficha de ${c.brand} ${c.model}"><div class="ship-art"><span class="sector-tag">${(c.category||c.country||'EQUIPO').toUpperCase()} · ${(c.city||'ORBITA').toUpperCase()}</span>${window.orbitaShipSvg(c.category||c.country||'Naves',c.color||'#81918c')}<span class="ship-code">NX-${String(c.id||c.model).split('-').pop().slice(0,5).toUpperCase()}</span></div><div class="card-body"><div class="card-title"><div><small>${c.brand||'ORBITA INDUSTRIES'}</small><h3>${c.model}</h3></div><span class="year">${c.year||2026}</span></div><div class="specs"><span>${c.range||c.km||'Misión configurable'}</span><span>${c.fuel||'Tecnología avanzada'}</span></div><div class="detail-prompt">VER DATOS DE LA UNIDAD <span>↗</span></div><div class="price-row"><div><small>VALORACIÓN DE MISIÓN</small><strong>${Number(c.price).toLocaleString('es-ES')} €</strong></div></div></div></a><a class="ship-contact" href="mailto:hola@orbita-auto.example?subject=${encodeURIComponent('Consulta '+(c.brand||'ORBITA')+' '+c.model)}">CONTACTAR MISIÓN ↗</a></article>`).join(''):'<p>No hay unidades con esos filtros. Prueba otra búsqueda.</p>'}
-async function load(params={}){try{let cars=sampleCars;if(API_URL){const url=new URL(API_URL);Object.entries(params).forEach(([k,v])=>v&&url.searchParams.set(k,v));const r=await fetch(url);if(!r.ok)throw Error('API '+r.status);cars=await r.json();note.textContent='Inventario servido desde API Gateway y DynamoDB.'}else{cars=sampleCars.filter(c=>(!params.brand||c.brand.toLowerCase().includes(params.brand.toLowerCase()))&&(!params.model||c.model.toLowerCase().includes(params.model.toLowerCase()))&&(!params.category||c.category===params.category)&&(!params.maxPrice||c.price<=Number(params.maxPrice)));note.textContent='Modo demostración local. Al desplegar la API, el inventario se cargará desde DynamoDB.'}render(cars);document.querySelector('#globeWrap').dataset.focus=params.category||'';}catch(e){count.textContent='No se pudo cargar el inventario';note.textContent='Comprueba la URL de API Gateway o vuelve a intentar.'}}
-form.addEventListener('submit',e=>{e.preventDefault();load(Object.fromEntries(new FormData(form)));document.querySelector('#buscar').scrollIntoView({behavior:'smooth'})});load();
-// Interactive canvas globe: drag to rotate, pointer position adds parallax.
-const canvas=document.querySelector('#globe'),ctx=canvas.getContext('2d'),wrap=document.querySelector('#globeWrap');let rot=0,tilt=0,drag=false,lastX=0,lastY=0,mx=0,my=0;
-// Approximate continent outlines in longitude/latitude, rendered as a spherical map.
-const land=[ [[-168,70],[-140,60],[-125,50],[-124,32],[-112,25],[-105,20],[-97,16],[-90,18],[-83,9],[-78,8],[-80,25],[-75,35],[-65,45],[-58,52],[-75,60],[-95,70],[-120,72],[-145,70]], [[-81,12],[-70,10],[-52,4],[-35,-7],[-42,-23],[-53,-35],[-68,-55],[-75,-40],[-80,-15]], [[-10,36],[-10,45],[-5,50],[2,55],[12,58],[22,60],[31,55],[40,50],[30,42],[25,36],[12,35],[0,36]], [[-17,35],[-5,37],[10,36],[25,32],[35,20],[42,10],[50,10],[45,-5],[38,-15],[32,-30],[20,-35],[12,-25],[5,-5],[-5,5],[-15,15]], [[30,55],[40,65],[60,70],[80,72],[100,68],[120,60],[140,55],[160,60],[175,52],[160,45],[145,40],[135,30],[120,20],[110,5],[100,5],[95,15],[85,20],[80,8],[75,8],[70,20],[60,25],[50,30],[42,35]], [[112,-11],[130,-12],[145,-20],[153,-28],[145,-39],[130,-35],[116,-28]], [[47,-13],[50,-16],[49,-25],[45,-23]], [[-8,58],[-3,59],[0,55],[-4,50],[-7,53]], [[-25,65],[-18,67],[-20,72],[-30,70]] ];
-const dots=[];for(let lat=-78;lat<=82;lat+=2.1)for(let lon=-180;lon<180;lon+=2.1){let landPoint=false;for(const poly of land){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside}if(inside){landPoint=true;break}}if(landPoint){const la=lat*Math.PI/180,lo=lon*Math.PI/180;dots.push({x:Math.cos(la)*Math.sin(lo),y:Math.sin(la),z:Math.cos(la)*Math.cos(lo)})}}
-function draw(){const dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*.47,cx=w/2,cy=h/2;const g=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.05,cx,cy,R);g.addColorStop(0,'#287b9a');g.addColorStop(.68,'#10506c');g.addColorStop(1,'#071c2a');ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();const cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(tilt+my*.12),st=Math.sin(tilt+my*.12);for(const p of dots){let x=p.x*cr-p.z*sr,z=p.x*sr+p.z*cr,y=p.y*ct-z*st;z=p.y*st+z*ct;if(z<=0)continue;const px=cx+x*R,py=cy-y*R,alpha=.52+z*.45;ctx.fillStyle=`rgba((${0}),0,0,1)`;ctx.fillStyle=`rgba(${Math.round(104+z*38)},${Math.round(142+z*55)},${Math.round(74+z*22)},${alpha})`;ctx.beginPath();ctx.arc(px,py,Math.max(1.1,R*.006),0,Math.PI*2);ctx.fill()}ctx.restore();ctx.strokeStyle='#81c8d333';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();rot+=drag?0:.0016;requestAnimationFrame(draw)}draw();wrap.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;wrap.setPointerCapture(e.pointerId)});wrap.addEventListener('pointermove',e=>{mx=(e.clientX-innerWidth/2)/innerWidth;my=(e.clientY-innerHeight/2)/innerHeight;if(drag){rot+=(e.clientX-lastX)*.009;tilt=Math.max(-.8,Math.min(.8,tilt+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY}});wrap.addEventListener('pointerup',()=>drag=false);
+(() => {
+  const ships = Array.isArray(window.ORBITA_SHIPS) ? window.ORBITA_SHIPS : [];
+  const CART_KEY = 'orbita-cart-v1';
+  const CONFIG_KEY = 'orbita-config-v1';
+  const accessoryPrices = { shields: 640000, drone: 280000, lab: 1100000 };
+  const optionPrices = {
+    engine: { standard: 0, ion: 1400000, fusion: 4500000 },
+    fuel: { '1': 0, '1.5': 1200000, '2': 2800000 },
+    interior: { standard: 0, luxury: 800000, expedition: 1300000 },
+    navigation: { standard: 0, quantum: 900000, tactical: 420000 },
+    lighting: { standard: 0, aurora: 180000, stealth: 310000 }
+  };
+  const $ = selector => document.querySelector(selector);
+  const shipById = id => ships.find(ship => ship.id === id);
+  const money = value => `${Math.round(value).toLocaleString('es-ES')} CR`;
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  function readStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      console.error(`No se pudo leer ${key} del almacenamiento local.`, error);
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      console.error(`No se pudo guardar ${key} en el almacenamiento local.`, error);
+      toast('No se pudo guardar en este dispositivo. Revisa el espacio disponible.', true);
+      return false;
+    }
+  }
+
+  function toast(message, error = false) {
+    const region = $('#toastRegion');
+    const item = document.createElement('div');
+    item.className = `toast${error ? ' error' : ''}`;
+    item.textContent = message;
+    region.append(item);
+    window.setTimeout(() => item.remove(), 3400);
+  }
+
+  function normalizeOptions(raw, ship) {
+    const options = raw && typeof raw === 'object' ? raw : {};
+    const allowed = (name, fallback) => Object.hasOwn(optionPrices[name], options[name]) ? options[name] : fallback;
+    const capacity = Math.max(2, Number(ship.capacity) || 2);
+    const seats = Number(options.seats);
+    return {
+      color: /^#[\da-f]{6}$/i.test(options.color || '') ? options.color : (ship.color || '#d9e3e5'),
+      engine: allowed('engine', 'standard'),
+      fuel: allowed('fuel', '1'),
+      interior: allowed('interior', 'standard'),
+      seats: Number.isInteger(seats) && seats >= 2 && seats <= capacity ? seats : Math.min(2, capacity),
+      navigation: allowed('navigation', 'standard'),
+      lighting: allowed('lighting', 'standard'),
+      accessories: Array.isArray(options.accessories) ? [...new Set(options.accessories.filter(id => Object.hasOwn(accessoryPrices, id)))] : []
+    };
+  }
+
+  function configuredPrice(ship, options) {
+    const baseSeats = Math.min(2, Math.max(2, Number(ship.capacity) || 2));
+    const extraSeats = Math.max(0, options.seats - baseSeats) * 240000;
+    return Number(ship.price) +
+      Object.entries(optionPrices).reduce((sum, [name, prices]) => sum + prices[options[name]], 0) +
+      extraSeats + options.accessories.reduce((sum, id) => sum + accessoryPrices[id], 0);
+  }
+
+  let cart = readStorage(CART_KEY, []);
+  if (!Array.isArray(cart)) cart = [];
+  cart = cart.filter(item => item && typeof item.shipId === 'string' && shipById(item.shipId)).map(item => {
+    const ship = shipById(item.shipId);
+    return { key: typeof item.key === 'string' ? item.key : `${item.shipId}-${Date.now()}-${Math.random()}`, shipId: ship.id, options: normalizeOptions(item.options, ship) };
+  });
+  let savedConfig = readStorage(CONFIG_KEY, null);
+  let activePromo = '';
+  let editingCartKey = null;
+  let selectedShip = ships[0] || null;
+
+  function saveCart() {
+    updateCartView();
+    writeStorage(CART_KEY, cart);
+  }
+
+  function optionsSummary(options) {
+    const labels = [`Exterior ${options.color.toUpperCase()}`, `${options.seats} asientos`];
+    if (options.engine !== 'standard') labels.push(options.engine === 'ion' ? 'Ion Drive' : 'Fusión Helios');
+    if (options.fuel !== '1') labels.push(options.fuel === '1.5' ? 'Combustible 1.5×' : 'Combustible 2×');
+    if (options.interior !== 'standard') labels.push(options.interior === 'luxury' ? 'Interior premium' : 'Interior expedición');
+    if (options.navigation !== 'standard') labels.push(options.navigation === 'quantum' ? 'Navegación cuántica' : 'Navegación táctica');
+    if (options.lighting !== 'standard') labels.push(options.lighting === 'aurora' ? 'Luz aurora' : 'Modo espectral');
+    if (options.accessories.length) labels.push(`${options.accessories.length} accesorio(s)`);
+    return labels.length ? labels.join(' · ') : 'Configuración estándar';
+  }
+
+  function renderCatalog(list = ships) {
+    const grid = $('#shipGrid');
+    $('#resultCount').textContent = `${list.length} NAVE${list.length === 1 ? '' : 'S'} EN FLOTA`;
+    $('#emptyResults').hidden = list.length > 0;
+    grid.innerHTML = list.map((ship, index) => `
+      <article class="ship-card" style="animation-delay:${Math.min(index, 8) * 55}ms">
+        <div class="ship-art"><span class="sector-tag">${escapeHtml(ship.category.toUpperCase())} · ${escapeHtml(ship.city.toUpperCase())}</span>${window.orbitaShipSvg(ship.category, ship.color)}<span class="ship-code">NX-${escapeHtml(ship.id.split('-').pop().toUpperCase())}</span></div>
+        <div class="card-body"><div class="card-title"><div><small>${escapeHtml(ship.brand.toUpperCase())}</small><h3>${escapeHtml(ship.model)}</h3></div><span class="ship-speed">${Number(ship.maxSpeed).toLocaleString('es-ES')} km/s</span></div>
+          <div class="ship-specs"><span>⟡ <b>${escapeHtml(ship.range)}</b></span><span>◉ <b>${escapeHtml(ship.passengers)}</b></span><span>↗ <b>${escapeHtml(ship.fuel)}</b></span><span>⌖ <b>${escapeHtml(ship.country)}</b></span></div>
+          <div class="ship-card-foot"><div class="ship-card-price"><small>PRECIO DE NAVE</small><strong>${money(ship.price)}</strong></div><div class="ship-card-actions"><button type="button" data-action="view" data-ship="${escapeHtml(ship.id)}">VER NAVE</button><button type="button" data-action="configure" data-ship="${escapeHtml(ship.id)}">CONFIGURAR</button></div></div>
+        </div>
+      </article>`).join('');
+  }
+
+  function populateFilters() {
+    const categories = [...new Set(ships.map(ship => ship.category))];
+    const brands = [...new Set(ships.map(ship => ship.brand))];
+    $('#filterCategory').innerHTML += categories.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+    $('#filterManufacturer').innerHTML += brands.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+  }
+
+  function applyFilters() {
+    const category = $('#filterCategory').value;
+    const manufacturer = $('#filterManufacturer').value;
+    const maxPrice = Number($('#filterPrice').value);
+    const minSpeed = Number($('#filterSpeed').value);
+    const minCapacity = Number($('#filterCapacity').value);
+    renderCatalog(ships.filter(ship =>
+      (!category || ship.category === category) &&
+      (!manufacturer || ship.brand === manufacturer) &&
+      ship.price <= maxPrice &&
+      ship.maxSpeed >= minSpeed &&
+      ship.capacity >= minCapacity
+    ));
+  }
+
+  function emitShip(ship, options) {
+    document.dispatchEvent(new CustomEvent('orbita:ship-selected', { detail: { ship, options } }));
+  }
+
+  function emitColor(color) {
+    document.dispatchEvent(new CustomEvent('orbita:ship-color', { detail: { color } }));
+  }
+
+  function updateNameplates(ship) {
+    if (!ship) return;
+    $('#viewerManufacturer').textContent = ship.brand.toUpperCase();
+    $('#viewerName').textContent = ship.model;
+    $('#viewerClass').textContent = `${ship.category.toUpperCase()} · SERIE 2150`;
+    $('#configShipLabel').textContent = ship.model.toUpperCase();
+  }
+
+  function updateSeatOptions(ship, preferred) {
+    const seatSelect = $('#seatOptions');
+    const maxSeats = Math.max(2, Number(ship.capacity) || 2);
+    const current = preferred || Math.min(2, maxSeats);
+    seatSelect.innerHTML = Array.from({ length: Math.floor(maxSeats / 2) }, (_, index) => (index + 1) * 2)
+      .map(count => `<option value="${count}">${count} asientos${count > 2 ? ` · +${((count - 2) * 240000).toLocaleString('es-ES')} CR` : ' · incluido'}</option>`).join('');
+    if (![...seatSelect.options].some(option => Number(option.value) === current)) seatSelect.value = String(Math.min(2, maxSeats));
+    else seatSelect.value = String(current);
+  }
+
+  function setConfigOptions(ship, options = null) {
+    const normalized = normalizeOptions(options, ship);
+    const form = $('#configForm');
+    form.elements.engine.value = normalized.engine;
+    form.elements.fuel.value = normalized.fuel;
+    form.elements.interior.value = normalized.interior;
+    form.elements.navigation.value = normalized.navigation;
+    form.elements.lighting.value = normalized.lighting;
+    updateSeatOptions(ship, normalized.seats);
+    form.querySelectorAll('input[name="accessory"]').forEach(input => { input.checked = normalized.accessories.includes(input.value); });
+    const colorInput = form.querySelector(`input[name="color"][value="${normalized.color}"]`);
+    if (colorInput) colorInput.checked = true;
+    else form.querySelector('input[name="color"]').checked = true;
+    updateConfigPrice();
+  }
+
+  function getCurrentOptions() {
+    const data = new FormData($('#configForm'));
+    return normalizeOptions({
+      color: data.get('color'),
+      engine: data.get('engine'),
+      fuel: data.get('fuel'),
+      interior: data.get('interior'),
+      seats: Number(data.get('seats')),
+      navigation: data.get('navigation'),
+      lighting: data.get('lighting'),
+      accessories: data.getAll('accessory')
+    }, selectedShip || ships[0]);
+  }
+
+  function updateConfigPrice() {
+    if (!selectedShip) return;
+    const options = getCurrentOptions();
+    $('#configPrice').textContent = money(configuredPrice(selectedShip, options));
+    emitColor(options.color);
+  }
+
+  function selectShip(ship, { restore = false } = {}) {
+    if (!ship) return;
+    selectedShip = ship;
+    $('#configShip').value = ship.id;
+    const config = restore && savedConfig && savedConfig.shipId === ship.id ? savedConfig.options : null;
+    setConfigOptions(ship, config);
+    updateNameplates(ship);
+    $('#configSaveNote').textContent = 'Guarda tu diseño para añadirlo al carrito cuando quieras.';
+    emitShip(ship, getCurrentOptions());
+  }
+
+  function addToCart(ship, options) {
+    if (!ship) return;
+    const normalized = normalizeOptions(options, ship);
+    cart.push({ key: `${ship.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, shipId: ship.id, options: normalized });
+    saveCart();
+    toast(`${ship.model} se añadió al carrito.`);
+  }
+
+  function updateCartView() {
+    const count = cart.length;
+    $('#cartCount').textContent = String(count);
+    $('#cartHeadingCount').textContent = `(${count})`;
+    $('#cartItems').innerHTML = count ? cart.map(item => {
+      const ship = shipById(item.shipId);
+      return `<article class="cart-item"><div><div class="cart-item-title">${escapeHtml(ship.model)}</div><div class="cart-item-meta">${escapeHtml(optionsSummary(item.options))}</div></div><div class="cart-item-actions"><strong>${money(configuredPrice(ship, item.options))}</strong><button class="cart-edit" type="button" data-edit="${escapeHtml(item.key)}">EDITAR</button><button class="cart-remove" type="button" data-remove="${escapeHtml(item.key)}" aria-label="Eliminar ${escapeHtml(ship.model)} del carrito">×</button></div></article>`;
+    }).join('') : '<p class="cart-empty">Tu hangar está vacío. Elige una nave para empezar tu próxima misión.</p>';
+    const subtotal = cart.reduce((sum, item) => sum + configuredPrice(shipById(item.shipId), item.options), 0);
+    const discount = activePromo === 'ORBITA2150' ? Math.round(subtotal * 0.1) : activePromo === 'FIRSTFLIGHT' ? Math.round(subtotal * 0.05) : 0;
+    $('#cartSubtotal').textContent = money(subtotal);
+    $('#cartDiscount').textContent = `−${money(discount)}`;
+    $('#discountRow').hidden = discount === 0;
+    $('#cartTotal').textContent = money(subtotal - discount);
+    $('#checkoutButton').disabled = count === 0;
+  }
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  function showShip(ship) {
+    if (!ship) return;
+    selectedShip = ship;
+    updateNameplates(ship);
+    $('#shipDialogManufacturer').textContent = `${ship.brand.toUpperCase()} · ${ship.category.toUpperCase()}`;
+    $('#shipDialogTitle').textContent = ship.model;
+    $('#shipDialogDescription').textContent = ship.description;
+    $('#shipDialogPrice').textContent = money(ship.price);
+    $('#shipDialogSpecs').innerHTML = [
+      ['VELOCIDAD MÁXIMA', `${Number(ship.maxSpeed).toLocaleString('es-ES')} km/s`],
+      ['AUTONOMÍA', ship.range],
+      ['CAPACIDAD', ship.passengers],
+      ['PROPULSIÓN', ship.fuel]
+    ].map(([label, value]) => `<div><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('');
+    emitShip(ship, { color: ship.color });
+    openDialog($('#shipDialog'));
+  }
+
+  populateFilters();
+  $('#configShip').innerHTML = ships.map(ship => `<option value="${escapeHtml(ship.id)}">${escapeHtml(ship.model)} · ${escapeHtml(ship.brand)}</option>`).join('');
+  renderCatalog();
+  if (selectedShip) {
+    selectShip(selectedShip, { restore: true });
+    updateSeatOptions(selectedShip);
+    updateConfigPrice();
+  }
+  saveCart();
+
+  $('#filterForm').addEventListener('input', event => {
+    if (event.target.id === 'filterPrice') $('#priceLabel').textContent = `${Math.round(Number(event.target.value) / 1000000)} M CR`;
+    applyFilters();
+  });
+  $('#filterForm').addEventListener('change', applyFilters);
+  $('#resetFilters').addEventListener('click', () => {
+    $('#filterForm').reset();
+    $('#priceLabel').textContent = '100 M CR';
+    applyFilters();
+  });
+
+  $('#shipGrid').addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const ship = shipById(button.dataset.ship);
+    if (button.dataset.action === 'view') showShip(ship);
+    if (button.dataset.action === 'configure') {
+      selectShip(ship, { restore: savedConfig?.shipId === ship?.id });
+      $('#configurador').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  $('#configShip').addEventListener('change', event => selectShip(shipById(event.target.value), { restore: savedConfig?.shipId === event.target.value }));
+  $('#configForm').addEventListener('input', updateConfigPrice);
+  $('#configForm').addEventListener('change', updateConfigPrice);
+  $('#saveConfiguration').addEventListener('click', () => {
+    const options = getCurrentOptions();
+    savedConfig = { shipId: selectedShip.id, options };
+    if (!writeStorage(CONFIG_KEY, savedConfig)) return;
+    if (editingCartKey) {
+      const item = cart.find(entry => entry.key === editingCartKey);
+      if (item) {
+        item.shipId = selectedShip.id;
+        item.options = options;
+        saveCart();
+        toast(`${selectedShip.model}: configuración actualizada.`);
+      }
+      editingCartKey = null;
+      $('#saveConfiguration').innerHTML = 'GUARDAR CONFIGURACIÓN <span>↗</span>';
+    } else {
+      addToCart(selectedShip, options);
+    }
+    $('#configSaveNote').textContent = 'Configuración guardada correctamente.';
+  });
+  $('#showroomConfigure').addEventListener('click', () => {
+    selectShip(selectedShip);
+    $('#configurador').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  $('#openCart').addEventListener('click', () => { updateCartView(); openDialog($('#cartDialog')); });
+  $('#closeCart').addEventListener('click', () => closeDialog($('#cartDialog')));
+  $('#cartDialog').addEventListener('click', event => { if (event.target === $('#cartDialog')) closeDialog($('#cartDialog')); });
+  $('#cartItems').addEventListener('click', event => {
+    const editButton = event.target.closest('[data-edit]');
+    if (editButton) {
+      const item = cart.find(entry => entry.key === editButton.dataset.edit);
+      const ship = item && shipById(item.shipId);
+      if (!item || !ship) return;
+      editingCartKey = item.key;
+      closeDialog($('#cartDialog'));
+      selectShip(ship);
+      setConfigOptions(ship, item.options);
+      $('#saveConfiguration').innerHTML = 'GUARDAR CAMBIOS <span>↗</span>';
+      $('#configSaveNote').textContent = `Editando la configuración de ${ship.model}.`;
+      $('#configurador').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const button = event.target.closest('[data-remove]');
+    if (!button) return;
+    cart = cart.filter(item => item.key !== button.dataset.remove);
+    if (editingCartKey === button.dataset.remove) {
+      editingCartKey = null;
+      $('#saveConfiguration').innerHTML = 'GUARDAR CONFIGURACIÓN <span>↗</span>';
+    }
+    saveCart();
+    if (!cart.length) activePromo = '';
+  });
+  $('#applyPromo').addEventListener('click', () => {
+    const code = $('#promoCode').value.trim().toUpperCase();
+    const message = $('#promoMessage');
+    if (code === 'ORBITA2150' || code === 'FIRSTFLIGHT') {
+      activePromo = code;
+      message.textContent = code === 'ORBITA2150' ? 'Código válido · 10% de descuento aplicado.' : 'Código válido · 5% de descuento aplicado.';
+      updateCartView();
+    } else {
+      activePromo = '';
+      message.textContent = 'Código no reconocido. Prueba ORBITA2150 o FIRSTFLIGHT.';
+      updateCartView();
+      toast('El código promocional no es válido.', true);
+    }
+  });
+  $('#checkoutButton').addEventListener('click', () => {
+    if (!cart.length) return;
+    const orderCode = `ORB-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    $('#orderReference').textContent = `REFERENCIA DE MISIÓN · ${orderCode}`;
+    cart = [];
+    activePromo = '';
+    $('#promoCode').value = '';
+    $('#promoMessage').textContent = '';
+    saveCart();
+    closeDialog($('#cartDialog'));
+    openDialog($('#successDialog'));
+  });
+  $('#finishPurchase').addEventListener('click', () => closeDialog($('#successDialog')));
+
+  $('#closeShipDialog').addEventListener('click', () => closeDialog($('#shipDialog')));
+  $('#shipDialog').addEventListener('click', event => { if (event.target === $('#shipDialog')) closeDialog($('#shipDialog')); });
+  $('#shipDialogConfigure').addEventListener('click', () => {
+    closeDialog($('#shipDialog'));
+    selectShip(selectedShip, { restore: savedConfig?.shipId === selectedShip.id });
+    $('#configurador').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#shipDialogAdd').addEventListener('click', () => {
+    addToCart(selectedShip, normalizeOptions({ color: selectedShip.color }, selectedShip));
+    closeDialog($('#shipDialog'));
+  });
+
+  const menuToggle = $('#menuToggle');
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    $('#primaryNav').classList.toggle('is-open', open);
+  });
+  $('#primaryNav').addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      $('#primaryNav').classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menú');
+    }
+  });
+
+  document.addEventListener('orbita:3d-ready', () => {
+    if (selectedShip) emitShip(selectedShip, getCurrentOptions());
+  });
+})();
