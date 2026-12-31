@@ -12,7 +12,8 @@
     <main class="universe">
       <div id="spaceCanvas" class="space-canvas" aria-label="Simulación tridimensional interactiva del sistema solar"></div>
       <div class="universe-vignette"></div><div class="universe-grain"></div>
-      <section class="intro-overlay" id="introOverlay"><p class="solar-kicker"><span></span> ARCHIVO CELESTE · VÍA LÁCTEA</p><h1>Nuestro<br><em>Sistema Solar.</em></h1><p class="intro-copy">Ocho mundos orbitan nuestra estrella. Elige un planeta y emprende el viaje.</p><div class="control-hint"><span>CLICK</span> EXPLORAR <i>·</i> <span>ARRASTRAR</span> ROTAR CÁMARA <i>·</i> <span>RUEDA</span> ZOOM</div></section>
+      <div class="spacecraft-markers" id="spacecraftMarkers" aria-label="Naves en órbita"></div>
+      <section class="intro-overlay" id="introOverlay"><p class="solar-kicker"><span></span> ARCHIVO CELESTE · VÍA LÁCTEA</p><h1>Nuestro<br><em>Sistema Solar.</em></h1><p class="intro-copy">Ocho mundos y una flota de naves recorren sus órbitas. Selecciona un planeta o una nave para explorar.</p><div class="control-hint"><span>CLICK</span> EXPLORAR <i>·</i> <span>ARRASTRAR</span> ROTAR CÁMARA <i>·</i> <span>RUEDA</span> ZOOM</div></section>
       <div class="planet-tooltip" id="planetTooltip" aria-live="polite"></div>
       <div class="loading-state" id="loadingState"><span class="loading-ring"></span><p>CONSTRUYENDO EL UNIVERSO</p><small>GENERANDO CARTOGRAFÍA PLANETARIA</small></div>
       <div class="webgl-error" id="webglError" hidden></div>
@@ -24,8 +25,20 @@
         <button class="return-solar" id="returnSolar"><span>←</span> VOLVER AL SISTEMA SOLAR</button>
         <p class="panel-footnote">La simulación mantiene el movimiento orbital durante el viaje.</p>
       </section>
+      <section class="ship-panel" id="shipPanel" aria-live="polite" hidden>
+        <div class="panel-kicker"><span class="panel-pulse"></span> OBJETO EN TRÁNSITO <span id="shipIndex">NAVE 01 / 08</span></div>
+        <div class="panel-title-row"><div><p class="planet-type" id="shipType">EXPLORACIÓN</p><h2 id="shipName">Kepler Scout</h2></div><span class="ship-panel-symbol">⌁</span></div>
+        <p class="ship-description" id="shipDescription"></p>
+        <dl class="planet-facts"><div><dt>VELOCIDAD ORBITAL</dt><dd id="shipVelocity">7,8 km/s</dd></div><div><dt>ORBITA ALREDEDOR DE</dt><dd id="shipOrbitTarget">Tierra</dd></div><div><dt>ESCALA</dt><dd id="shipSizeLabel">NAVE LIGERA</dd></div></dl>
+        <div class="ship-panel-actions"><button class="ship-action" id="followShip" type="button">SEGUIR NAVE <span>↗</span></button><button class="ship-action ship-path-toggle" id="toggleShipOrbit" type="button">OCULTAR ÓRBITA <span>◉</span></button></div>
+        <button class="ship-dismiss" id="closeShipPanel" type="button">CERRAR FICHA <span>×</span></button>
+      </section>
       <div class="planet-nameplate" id="planetNameplate"><span>ACERCAMIENTO COMPLETADO</span><strong id="nameplateName">TIERRA</strong></div>
       <div class="system-readout"><span>HELIOCENTRIC VIEW / SOL-01</span><span id="cameraReadout">CAM 01 · SISTEMA COMPLETO</span></div>
+      <div class="simulation-speed" aria-label="Velocidad de simulación">
+        <label for="simulationSpeed">VELOCIDAD SIMULACIÓN <strong id="speedValue">1,0×</strong></label>
+        <input id="simulationSpeed" type="range" min="0" max="4" step="0.1" value="1" aria-label="Velocidad del sistema solar">
+      </div>
       <nav class="planet-strip" id="planetStrip" aria-label="Seleccionar planeta"><button data-planet="mercury"><i class="planet-dot mercury-dot"></i><span>Mercurio</span></button><button data-planet="venus"><i class="planet-dot venus-dot"></i><span>Venus</span></button><button data-planet="earth"><i class="planet-dot earth-dot"></i><span>Tierra</span></button><button data-planet="mars"><i class="planet-dot mars-dot"></i><span>Marte</span></button><button data-planet="jupiter"><i class="planet-dot jupiter-dot"></i><span>Júpiter</span></button><button data-planet="saturn"><i class="planet-dot saturn-dot"></i><span>Saturno</span></button><button data-planet="uranus"><i class="planet-dot uranus-dot"></i><span>Urano</span></button><button data-planet="neptune"><i class="planet-dot neptune-dot"></i><span>Neptuno</span></button></nav>
     </main>
   </div>

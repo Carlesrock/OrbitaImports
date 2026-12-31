@@ -16,6 +16,7 @@ Abre `http://localhost:8000`. Three.js y las tipografías se cargan desde sus CD
 
 - Navega entre estaciones, satélites, naves y aviación desde la portada.
 - Explora el sistema solar en un visualizador Three.js independiente.
+- Sigue ocho naves de distintos tamaños orbitando la Tierra, Marte, Júpiter, Saturno y el Sol; selecciona una para ver sus datos, seguirla con la cámara y mostrar u ocultar su trayectoria. El control de velocidad ajusta las órbitas de los planetas y de las naves.
 - Filtra la colección 3D por clase, fabricante, velocidad y capacidad.
 - Abre una ficha, gira el modelo con el ratón o el tacto y usa la rueda para acercarte.
 - Configura color, motor, combustible, interior, asientos, navegación, iluminación y accesorios.
