@@ -88,8 +88,9 @@
     writeStorage(CART_KEY, cart);
   }
 
-  function optionsSummary(options) {
-    const labels = [`Exterior ${options.color.toUpperCase()}`, `${options.seats} asientos`];
+  function optionsSummary(options, ship) {
+    const capacityUnit = ship.category.startsWith('Satélites ') ? 'módulos' : 'asientos';
+    const labels = [`Exterior ${options.color.toUpperCase()}`, `${options.seats} ${capacityUnit}`];
     if (options.engine !== 'standard') labels.push(options.engine === 'ion' ? 'Ion Drive' : 'Fusión Helios');
     if (options.fuel !== '1') labels.push(options.fuel === '1.5' ? 'Combustible 1.5×' : 'Combustible 2×');
     if (options.interior !== 'standard') labels.push(options.interior === 'luxury' ? 'Interior premium' : 'Interior expedición');
@@ -153,10 +154,12 @@
 
   function updateSeatOptions(ship, preferred) {
     const seatSelect = $('#seatOptions');
+    const satellite = ship.category.startsWith('Satélites ');
+    $('#capacityLabel').textContent = satellite ? 'MÓDULOS DE CARGA' : 'ASIENTOS';
     const maxSeats = Math.max(2, Number(ship.capacity) || 2);
     const current = preferred || Math.min(2, maxSeats);
     seatSelect.innerHTML = Array.from({ length: Math.floor(maxSeats / 2) }, (_, index) => (index + 1) * 2)
-      .map(count => `<option value="${count}">${count} asientos${count > 2 ? ` · +${((count - 2) * 240000).toLocaleString('es-ES')} CR` : ' · incluido'}</option>`).join('');
+      .map(count => `<option value="${count}">${count} ${satellite ? 'módulos' : 'asientos'}${count > 2 ? ` · +${((count - 2) * 240000).toLocaleString('es-ES')} CR` : ' · incluido'}</option>`).join('');
     if (![...seatSelect.options].some(option => Number(option.value) === current)) seatSelect.value = String(Math.min(2, maxSeats));
     else seatSelect.value = String(current);
   }
@@ -223,7 +226,7 @@
     $('#cartHeadingCount').textContent = `(${count})`;
     $('#cartItems').innerHTML = count ? cart.map(item => {
       const ship = shipById(item.shipId);
-      return `<article class="cart-item"><div><div class="cart-item-title">${escapeHtml(ship.model)}</div><div class="cart-item-meta">${escapeHtml(optionsSummary(item.options))}</div></div><div class="cart-item-actions"><strong>${money(configuredPrice(ship, item.options))}</strong><button class="cart-edit" type="button" data-edit="${escapeHtml(item.key)}">EDITAR</button><button class="cart-remove" type="button" data-remove="${escapeHtml(item.key)}" aria-label="Eliminar ${escapeHtml(ship.model)} del carrito">×</button></div></article>`;
+      return `<article class="cart-item"><div><div class="cart-item-title">${escapeHtml(ship.model)}</div><div class="cart-item-meta">${escapeHtml(optionsSummary(item.options, ship))}</div></div><div class="cart-item-actions"><strong>${money(configuredPrice(ship, item.options))}</strong><button class="cart-edit" type="button" data-edit="${escapeHtml(item.key)}">EDITAR</button><button class="cart-remove" type="button" data-remove="${escapeHtml(item.key)}" aria-label="Eliminar ${escapeHtml(ship.model)} del carrito">×</button></div></article>`;
     }).join('') : '<p class="cart-empty">Tu hangar está vacío. Elige una nave para empezar tu próxima misión.</p>';
     const subtotal = cart.reduce((sum, item) => sum + configuredPrice(shipById(item.shipId), item.options), 0);
     const discount = activePromo === 'ORBITA2150' ? Math.round(subtotal * 0.1) : activePromo === 'FIRSTFLIGHT' ? Math.round(subtotal * 0.05) : 0;

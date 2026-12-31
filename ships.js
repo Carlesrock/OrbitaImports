@@ -78,6 +78,42 @@ window.ORBITA_SHIPS = [
     capacity: 10, passengers: '10 pasajeros · 120 t de carga', mission: 'Lanzamientos orbitales y transporte reutilizable de tripulación y carga.',
     description: 'Lanzador de varias etapas con morro redondeado, retorno propulsivo y un conjunto de nueve motores para misiones orbitales de alta capacidad.',
     color: '#d9e3e5'
+  },
+  {
+    id: 'vigil-aegis-m4', brand: 'VIGIL ORBITAL', model: 'Aegis Relay M4', year: 2150,
+    category: 'Satélites militares', country: 'Órbita geoestacionaria', city: 'Red de comunicaciones aliadas',
+    price: 18400000, maxSpeed: 27800, range: '15 años de servicio', fuel: 'Propulsión eléctrica Hall',
+    capacity: 8, passengers: 'Sin tripulación · 8 módulos útiles',
+    mission: 'Comunicaciones protegidas y coordinación logística entre estaciones autorizadas.',
+    description: 'Plataforma no armada para comunicaciones seguras y continuidad de servicios orbitales, con antena direccional y paneles solares redundantes.',
+    color: '#91cce4'
+  },
+  {
+    id: 'vigil-bastion-m2', brand: 'VIGIL ORBITAL', model: 'Bastion Link M2', year: 2150,
+    category: 'Satélites militares', country: 'Órbita media', city: 'Corredor de enlace Polaris',
+    price: 12600000, maxSpeed: 27600, range: '12 años de servicio', fuel: 'Propulsión iónica',
+    capacity: 6, passengers: 'Sin tripulación · 6 módulos útiles',
+    mission: 'Enlace de datos cifrado y respaldo de navegación para redes de emergencia.',
+    description: 'Satélite de apoyo no armado con antenas de enlace redundantes y una estructura compacta pensada para mantenimiento orbital.',
+    color: '#d8a56a'
+  },
+  {
+    id: 'terravue-gaia-c4', brand: 'TERRAVUE', model: 'Gaia Climate C4', year: 2150,
+    category: 'Satélites civiles', country: 'Órbita polar', city: 'Consorcio climático Gaia',
+    price: 8900000, maxSpeed: 27500, range: '10 años de servicio', fuel: 'Paneles solares · xenón',
+    capacity: 6, passengers: 'Sin tripulación · 6 instrumentos',
+    mission: 'Observación climática, seguimiento de nubes y medición de cambios ambientales.',
+    description: 'Plataforma científica civil con sensores meteorológicos, radiadores y paneles solares desplegables para investigación ambiental.',
+    color: '#83b9a2'
+  },
+  {
+    id: 'terravue-lumen-c8', brand: 'TERRAVUE', model: 'Lumen Relay C8', year: 2150,
+    category: 'Satélites civiles', country: 'Órbita baja', city: 'Red abierta Lumen',
+    price: 11300000, maxSpeed: 27900, range: '11 años de servicio', fuel: 'Propulsión eléctrica solar',
+    capacity: 8, passengers: 'Sin tripulación · 8 módulos útiles',
+    mission: 'Conectividad civil, retransmisión de datos científicos y comunicaciones de emergencia.',
+    description: 'Satélite civil de retransmisión con antena de alta ganancia, paneles solares amplios y módulos de servicio intercambiables.',
+    color: '#d9e3e5'
   }
 ];
 
@@ -89,6 +125,15 @@ window.orbitaShipSvg = function (category, color) {
 
   if (category === 'Cohetes reutilizables') {
     return svg(`<path fill="${tint}" d="M186 39c0-22 10-34 24-34s24 12 24 34v98h-48z"/><path fill="#eaf4f1" d="M186 39c0-22 10-34 24-34s24 12 24 34z"/><path fill="#16293a" d="M183 118h54v25h-54z"/><path fill="#718997" d="M183 134h54v16h-54z"/><path fill="#b9c9cd" d="M180 60h60v3h-60zm0 49h60v3h-60z"/><g fill="#78e6ff"><circle cx="190" cy="79" r="2"/><circle cx="200" cy="79" r="2"/><circle cx="210" cy="79" r="2"/><circle cx="220" cy="79" r="2"/><circle cx="230" cy="79" r="2"/><circle cx="190" cy="91" r="2"/><circle cx="200" cy="91" r="2"/><circle cx="210" cy="91" r="2"/><circle cx="220" cy="91" r="2"/><circle cx="230" cy="91" r="2"/></g><path fill="${tint}" d="m183 105-18 25 18-6zm54 0 18 25-18-6z"/><g fill="#59dfff"><circle cx="190" cy="156" r="5"/><circle cx="200" cy="156" r="5"/><circle cx="210" cy="156" r="5"/><circle cx="220" cy="156" r="5"/><circle cx="230" cy="156" r="5"/><circle cx="195" cy="168" r="5"/><circle cx="205" cy="168" r="5"/><circle cx="215" cy="168" r="5"/><circle cx="225" cy="168" r="5"/></g><path fill="#78e6ff" d="M198 174h24l-12 13z"/>`);
+  }
+
+  if (category === 'Satélites militares' || category === 'Satélites civiles') {
+    const military = category === 'Satélites militares';
+    const panel = military ? '#526c88' : '#3f91a2';
+    const body = `<path fill="${tint}" d="M174 55h72v80h-72z"/><path fill="#172b3b" d="M184 65h52v60h-52z"/><path fill="#86eaff" d="M192 75h36v5h-36zm0 12h36v5h-36zm0 12h36v5h-36z"/><path fill="${panel}" stroke="#bcefff" stroke-width="2" d="M44 70h111l17 25-17 25H44L25 95zm265 0h67l19 25-19 25h-67l-17-25z"/><path d="M59 72v46m22-46v46m22-46v46m22-46v46m165-46v46m22-46v46m22-46v46" stroke="#b8efff" stroke-width="2" opacity=".8"/><path fill="${tint}" d="M206 55V35h8v20m0-20h38v5h-38"/><path fill="none" stroke="#78e6ff" stroke-width="3" d="M188 135v21h48v-21"/><circle cx="212" cy="155" r="8" fill="#78e6ff"/><path fill="#dbeaf2" d="M196 55 206 39h13l10 16z"/>`;
+    const civilianDetail = `<circle cx="210" cy="97" r="11" fill="#102535" stroke="#78e6ff" stroke-width="3"/><circle cx="210" cy="97" r="4" fill="#c8ff6a"/>`;
+    const militaryDetail = `<path fill="none" stroke="#d7e5ee" stroke-width="4" d="M174 60v70m72-70v70"/><path fill="#78e6ff" d="M196 105h28v6h-28z"/>`;
+    return svg(`${body}${military ? militaryDetail : civilianDetail}`);
   }
 
   if (category === 'Vehículos de carga') {

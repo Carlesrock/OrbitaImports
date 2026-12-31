@@ -1,6 +1,6 @@
-# ORBITA — concesionario espacial
+# ORBITA — museo aeroespacial interactivo
 
-Experiencia de concesionario futurista para explorar, visualizar y configurar vehículos espaciales ficticios. El catálogo, los precios y la compra son demostrativos; no se procesan pagos reales.
+Experiencia educativa para explorar estaciones, satélites, naves, cohetes y aviación desde una interfaz futurista. La implementación está organizada por fases: esta versión desarrolla la estructura principal y conserva una colección 3D demostrativa y configurable.
 
 ## Ejecutar localmente
 
@@ -10,17 +10,18 @@ La página usa módulos de Three.js y necesita servirse por HTTP (no abrir `inde
 py -m http.server 8000
 ```
 
-Abre `http://localhost:8000`. Three.js y las tipografías se cargan desde sus CDN; la flota ficticia y las ilustraciones de las tarjetas están incluidas en el proyecto.
+Abre `http://localhost:8000`. Three.js y las tipografías se cargan desde sus CDN; la colección demostrativa y las ilustraciones de las tarjetas están incluidas en el proyecto.
 
 ## Experiencia
 
-- Explora las siete clases de vehículos y filtra por precio, fabricante, velocidad y capacidad.
-- Abre una ficha 3D, gira la nave con el ratón o el tacto y usa la rueda para acercarte.
+- Navega entre estaciones, satélites, naves y aviación desde la portada.
+- Explora el sistema solar en un visualizador Three.js independiente.
+- Filtra la colección 3D por clase, fabricante, velocidad y capacidad.
+- Abre una ficha, gira el modelo con el ratón o el tacto y usa la rueda para acercarte.
 - Configura color, motor, combustible, interior, asientos, navegación, iluminación y accesorios.
-- Guarda una configuración para añadirla al carrito. El carrito se conserva en `localStorage`.
-- Prueba los códigos `ORBITA2150` (10 %) y `FIRSTFLIGHT` (5 %) y finaliza la compra simulada.
+- Guarda una configuración en la colección local mediante `localStorage`.
 
-La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d.js`. El visualizador 3D genera una silueta distinta para cada clase mediante geometrías de Three.js. Incluye el cohete reutilizable Asterion R-9, de morro redondeado y nueve motores; no necesita modelos externos.
+La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d.js`. El visualizador 3D genera una silueta distinta para cada clase mediante geometrías de Three.js. Incluye el cohete reutilizable Asterion R-9, de morro redondeado y nueve motores, y modelos 3D diferenciados de satélites militares no armados y satélites civiles; no necesita modelos externos.
 
 ## Despliegue estático en AWS
 

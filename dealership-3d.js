@@ -75,6 +75,40 @@ function makeSpaceship(shipData = {}, color = shipData.color || defaultHull) {
     return finish();
   }
 
+  if (category === 'Satélites militares' || category === 'Satélites civiles') {
+    const military = category === 'Satélites militares';
+    const wingWidth = military ? 1.55 : 1.9;
+    addMesh(new THREE.BoxGeometry(1.05, 0.96, 0.82), hullMaterial, [0, 0, 0], [0, 0, 0], [1, 1, 1], true);
+    addMesh(new THREE.BoxGeometry(0.82, 0.72, 0.9), darkMaterial, [0, 0, 0.05]);
+    addMesh(new THREE.BoxGeometry(0.68, 0.08, 0.92), accentMaterial, [0, 0.19, 0.52]);
+
+    for (const side of [-1, 1]) {
+      addMesh(new THREE.BoxGeometry(wingWidth, 0.92, 0.07), panelMaterial, [side * (0.55 + wingWidth / 2), 0, 0]);
+      addMesh(new THREE.BoxGeometry(0.06, 0.96, 0.1), hullMaterial, [side * (0.55 + wingWidth / 2), 0, 0], [0, 0, 0], [1, 1, 1], true);
+      for (let i = 1; i < 5; i += 1) {
+        addMesh(new THREE.BoxGeometry(0.018, 0.84, 0.025), accentMaterial, [side * (0.55 + (wingWidth / 5) * i), 0, 0.045]);
+      }
+      addMesh(new THREE.BoxGeometry(wingWidth - 0.1, 0.018, 0.025), accentMaterial, [side * (0.55 + wingWidth / 2), 0, 0.045]);
+    }
+
+    addMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.62, 8), darkMaterial, [-0.28, 0.76, 0]);
+    if (military) {
+      addMesh(new THREE.SphereGeometry(0.38, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hullMaterial, [-0.28, 1.06, 0], [Math.PI / 2, 0, 0], [1, 1, 0.32], true);
+      addMesh(new THREE.TorusGeometry(0.34, 0.025, 6, 24), accentMaterial, [-0.28, 1.06, 0.14]);
+      addMesh(new THREE.CylinderGeometry(0.025, 0.025, 0.82, 8), darkMaterial, [0.28, 0.84, 0.06], [Math.PI / 2, 0, 0]);
+      addMesh(new THREE.ConeGeometry(0.2, 0.28, 12), darkMaterial, [0.28, 1.25, 0.06]);
+      addMesh(new THREE.BoxGeometry(0.12, 0.12, 0.96), darkMaterial, [0.48, 0, 0]);
+    } else {
+      addMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.66, 10), darkMaterial, [0, -0.75, 0.04], [Math.PI / 2, 0, 0]);
+      addMesh(new THREE.CylinderGeometry(0.16, 0.23, 0.12, 16), accentMaterial, [0, -0.75, 0.4], [Math.PI / 2, 0, 0]);
+      addMesh(new THREE.SphereGeometry(0.23, 16, 10), panelMaterial, [0, -0.75, 0.48]);
+      addMesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 8), darkMaterial, [0, 0.8, 0]);
+      addMesh(new THREE.BoxGeometry(0.88, 0.1, 0.1), hullMaterial, [0, 1.02, 0], [0, 0, 0], [1, 1, 1], true);
+    }
+
+    return finish();
+  }
+
   if (category === 'Naves deportivas') {
     addMesh(new THREE.CylinderGeometry(0.32, 0.42, 4.1, 14), hullMaterial, [-0.05, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);
     addMesh(new THREE.ConeGeometry(0.42, 1.2, 14), hullMaterial, [2.55, 0, 0], [0, 0, -Math.PI / 2], [1, 1, 1], true);

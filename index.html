@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a12">
   <meta name="description" content="ORBITA: explora, configura y compra vehículos espaciales para tu próxima misión.">
-  <title>ORBITA — El futuro no tiene límites</title>
+  <title>ORBITA — Museo aeroespacial interactivo</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="dealership.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
@@ -15,20 +15,20 @@
     <a class="store-brand" href="#inicio" aria-label="ORBITA, inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">VEHÍCULOS ESPACIALES</span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a><a href="#vehiculos">Vehículos</a><a href="#configurador">Configurador</a><a href="#tecnologia">Tecnología</a><a href="#nosotros">Sobre nosotros</a>
+      <a href="#inicio">Inicio</a><a href="solar3d.html">Mapa 3D</a><a href="#estaciones">Estaciones</a><a href="#satelites">Satélites</a><a href="#vehiculos">Naves y cohetes</a><a href="#aviacion">Aviación</a><a href="#historia">Historia</a>
     </nav>
-    <button class="cart-trigger" id="openCart" type="button" aria-label="Abrir carrito">Carrito <span class="cart-count" id="cartCount">0</span><span aria-hidden="true">↗</span></button>
+    <button class="cart-trigger" id="openCart" type="button" aria-label="Abrir colección">Mi colección <span class="cart-count" id="cartCount">0</span><span aria-hidden="true">↗</span></button>
   </header>
 
   <main>
     <section class="store-hero" id="inicio">
       <div class="hero-stars" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><i></i> CONCESIONARIO ESPACIAL · AÑO 2150</p>
-        <h1>EL FUTURO<br>NO TIENE <em>LÍMITES</em></h1>
-        <p class="hero-lead">Descubre una nueva generación de vehículos espaciales. Tu próximo destino está más allá de las estrellas.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#vehiculos">Explorar vehículos <span>↗</span></a><a class="button button-quiet" href="#nosotros">Descubrir ORBITA <span>↓</span></a></div>
-        <div class="hero-caption"><span class="live-dot"></span> NUEVA FRONTERA, NUEVAS POSIBILIDADES <b>·</b> 2150</div>
+        <p class="eyebrow"><i></i> ARCHIVO AEROESPACIAL · EXPLORACIÓN INTERACTIVA</p>
+        <h1>DESCUBRE EL UNIVERSO DE LA <em>TECNOLOGÍA</em></h1>
+        <p class="hero-lead">Explora las máquinas que hicieron posible la conquista del espacio y del cielo.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#vehiculos">Explorar el espacio <span>↗</span></a><a class="button button-quiet" href="#aviacion">Descubrir la aviación <span>↓</span></a></div>
+        <div class="hero-caption"><span class="live-dot"></span> MODELOS, HISTORIA Y CIENCIA <b>·</b> ARCHIVO EN EXPANSIÓN</div>
       </div>
       <div class="hero-craft-wrap" aria-label="Nave ORBITA flotando en el espacio">
         <div class="hero-planet" aria-hidden="true"></div><div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
@@ -39,19 +39,32 @@
       <div class="hero-index">01 <span>/</span> 06</div>
     </section>
 
-    <section class="trust-strip" aria-label="Ventajas ORBITA"><span>INGENIERÍA INTERPLANETARIA</span><i></i><span>FABRICANTES CERTIFICADOS</span><i></i><span>CONFIGURACIÓN A TU MEDIDA</span><i></i><span>COMPRA SIMULADA · SIN PAGOS REALES</span></section>
+    <section class="trust-strip" aria-label="Áreas de exploración"><span>ESTACIONES ESPACIALES</span><i></i><span>SATÉLITES</span><i></i><span>NAVES Y COHETES</span><i></i><span>AVIACIÓN HISTÓRICA</span></section>
+
+    <section class="archive-intro section-shell" aria-label="Archivos aeroespaciales">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / ELIGE TU EXPLORACIÓN</p><h2>Cuatro archivos.<br><em>Un horizonte infinito.</em></h2></div>
+        <p class="section-intro">Accede a las tecnologías que transformaron nuestra comprensión del cielo y el espacio.</p>
+      </div>
+      <div class="archive-grid">
+        <a class="archive-card station-card" id="estaciones" href="stations.html"><span class="archive-index">01</span><small>ESTACIONES ESPACIALES</small><h3>Vida en órbita</h3><p>ISS, Tiangong, Skylab y los programas que hicieron habitable el espacio.</p><b>Explorar archivo <i>↗</i></b></a>
+        <a class="archive-card satellite-card" id="satelites" href="#vehiculos"><span class="archive-index">02</span><small>SATÉLITES</small><h3>Mirando desde arriba</h3><p>Observación científica, navegación, clima y comunicación alrededor de la Tierra.</p><b>Explorar archivo <i>↗</i></b></a>
+        <a class="archive-card craft-card" href="#vehiculos"><span class="archive-index">03</span><small>NAVES Y COHETES</small><h3>Más allá de la atmósfera</h3><p>Desde los primeros lanzadores hasta las plataformas reutilizables modernas.</p><b>Explorar archivo <i>↗</i></b></a>
+        <a class="archive-card aviation-card" id="aviacion" href="#historia"><span class="archive-index">04</span><small>ORBITA AVIATION</small><h3>La conquista del cielo</h3><p>Aviones militares, comerciales, históricos y experimentales.</p><b>Explorar archivo <i>↗</i></b></a>
+      </div>
+    </section>
 
     <section class="catalog section-shell" id="vehiculos">
       <div class="section-heading">
-        <div><p class="eyebrow">01 / CATÁLOGO DE VEHÍCULOS</p><h2>Tu próxima nave<br><em>te está esperando.</em></h2></div>
-        <p class="section-intro">Desde un salto orbital de fin de semana hasta una expedición en los confines del sistema. Encuentra la nave hecha para tu misión.</p>
+        <div><p class="eyebrow">02 / ARCHIVO TÉCNICO</p><h2>Vehículos que hicieron<br><em>historia.</em></h2></div>
+        <p class="section-intro">Recorre la colección, explora sus especificaciones y abre el visor tridimensional de cada vehículo.</p>
       </div>
       <form class="catalog-filters" id="filterForm">
         <label>CLASE DE VEHÍCULO<select name="category" id="filterCategory"><option value="">Todas las clases</option></select></label>
         <label>FABRICANTE<select name="manufacturer" id="filterManufacturer"><option value="">Todos los fabricantes</option></select></label>
         <label>PRECIO MÁXIMO <span id="priceLabel">100 M CR</span><input name="maxPrice" id="filterPrice" type="range" min="0" max="100000000" step="1000000" value="100000000"></label>
         <label>VELOCIDAD MÍNIMA<select name="speed" id="filterSpeed"><option value="0">Cualquier velocidad</option><option value="10000">10.000 km/s</option><option value="25000">25.000 km/s</option><option value="50000">50.000 km/s</option></select></label>
-        <label>TRIPULACIÓN<select name="capacity" id="filterCapacity"><option value="0">Cualquier capacidad</option><option value="2">2+ pasajeros</option><option value="4">4+ pasajeros</option><option value="8">8+ pasajeros</option></select></label>
+        <label>CAPACIDAD<select name="capacity" id="filterCapacity"><option value="0">Cualquier capacidad</option><option value="2">2+ unidades</option><option value="4">4+ unidades</option><option value="8">8+ unidades</option></select></label>
         <button class="filter-reset" id="resetFilters" type="button">REINICIAR ↺</button>
       </form>
       <div class="catalog-meta"><p id="resultCount" aria-live="polite">Cargando flota…</p><span>PRECIOS EN CRÉDITOS ESPACIALES (CR)</span></div>
@@ -83,7 +96,7 @@
           <label class="config-field">MOTOR<select name="engine"><option value="standard">Impulso estándar · incluido</option><option value="ion">Ion Drive · +1.400.000 CR</option><option value="fusion">Fusión Helios · +4.500.000 CR</option></select></label>
           <label class="config-field">CAPACIDAD DE COMBUSTIBLE<select name="fuel"><option value="1">Estándar · incluido</option><option value="1.5">Extendida 1.5× · +1.200.000 CR</option><option value="2">Exploración 2× · +2.800.000 CR</option></select></label>
           <label class="config-field">INTERIOR<select name="interior"><option value="standard">Cabina funcional · incluido</option><option value="luxury">Órbita premium · +800.000 CR</option><option value="expedition">Expedición técnica · +1.300.000 CR</option></select></label>
-          <label class="config-field">ASIENTOS<select name="seats" id="seatOptions"></select></label>
+          <label class="config-field" id="capacityField"><span id="capacityLabel">ASIENTOS</span><select name="seats" id="seatOptions"></select></label>
           <label class="config-field">NAVEGACIÓN<select name="navigation"><option value="standard">Cartografía estándar · incluido</option><option value="quantum">Navegación cuántica · +900.000 CR</option><option value="tactical">Navegación táctica · +420.000 CR</option></select></label>
           <label class="config-field">ILUMINACIÓN<select name="lighting"><option value="standard">Luz de misión · incluido</option><option value="aurora">Aurora dinámica · +180.000 CR</option><option value="stealth">Modo espectral · +310.000 CR</option></select></label>
           <fieldset class="config-field accessories"><legend>ACCESORIOS DE MISIÓN</legend>
@@ -95,13 +108,13 @@
       </div>
     </section>
 
-    <section class="technology" id="tecnologia">
-      <div class="technology-inner"><div><p class="eyebrow">04 / INGENIERÍA DE NUEVA GENERACIÓN</p><h2>El espacio cambió.<br><em>La ingeniería también.</em></h2><p>Diseñadas para viajar más lejos, con precisión, seguridad y el menor impacto posible en cada órbita.</p></div>
+    <section class="technology" id="historia">
+      <div class="technology-inner"><div><p class="eyebrow">04 / HITOS QUE CAMBIARON EL CAMINO</p><h2>Una historia escrita<br><em>sobre el cielo.</em></h2><p>Selecciona cada etapa para descubrir por qué fue decisiva en la exploración aeroespacial.</p></div>
         <div class="tech-grid"><article><span>01</span><b>PROPULSIÓN</b><h3>Impulso eficiente</h3><p>Motores iónicos e híbridos preparados para trayectos de largo alcance.</p></article><article><span>02</span><b>NAVEGACIÓN</b><h3>Rutas inteligentes</h3><p>Cartografía dinámica para cada destino, desde la órbita lunar al espacio profundo.</p></article><article><span>03</span><b>HABITABILIDAD</b><h3>Un hogar en tránsito</h3><p>Sistemas modulares que hacen de cada cabina un espacio seguro y confortable.</p></article></div>
       </div>
     </section>
 
-    <section class="about section-shell" id="nosotros"><div class="about-mark" aria-hidden="true">O</div><div class="about-copy"><p class="eyebrow">05 / SOBRE ORBITA</p><h2>Tu siguiente gran viaje<br>empieza con <em>una elección.</em></h2><p>Somos el punto de encuentro entre exploradores y la próxima generación de vehículos espaciales. Seleccionamos naves extraordinarias para que tú decidas hasta dónde llegar.</p><a class="button button-outline" href="#vehiculos">Encuentra tu nave <span>↗</span></a></div><div class="about-stat"><strong>2150</strong><span>EL AÑO DE TU PRÓXIMO DESTINO</span></div></section>
+    <section class="about section-shell" id="nosotros"><div class="about-mark" aria-hidden="true">O</div><div class="about-copy"><p class="eyebrow">05 / SOBRE ORBITA</p><h2>La historia de la exploración,<br><em>más cerca.</em></h2><p>ORBITA convierte estaciones, satélites, cohetes y aviones en experiencias educativas inmersivas basadas en información pública y reconstrucciones claramente identificadas.</p><a class="button button-outline" href="#estaciones">Explorar el archivo <span>↗</span></a></div><div class="about-stat"><strong>1961</strong><span>PRIMERA TRIPULACIÓN HUMANA EN EL ESPACIO</span></div></section>
   </main>
 
   <footer class="store-footer"><a class="store-brand" href="#inicio"><span class="brand-mark">O</span> ORBITA</a><span>VEHÍCULOS PARA UN UNIVERSO DE POSIBILIDADES</span><span>© 2150 ORBITA · EXPERIENCIA DE COMPRA SIMULADA</span></footer>
