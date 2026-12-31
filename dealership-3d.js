@@ -5,7 +5,7 @@ const defaultHull = '#d9e3e5';
 const sceneStars = [];
 const tempColor = new THREE.Color();
 
-function makeSpaceship(shipData = {}, color = shipData.color || defaultHull) {
+function makeSpaceship(shipData = {}, color = shipData.color || defaultHull, options = {}) {
   const ship = new THREE.Group();
   const category = shipData.category || 'Naves personales';
   const hullMaterial = new THREE.MeshStandardMaterial({ color, metalness: 0.82, roughness: 0.24 });
@@ -29,6 +29,8 @@ function makeSpaceship(shipData = {}, color = shipData.color || defaultHull) {
 
   function finish() {
     ship.userData.hullParts = hullParts;
+    ship.userData.baseScale = 1;
+    addConfiguredModules(ship, shipData, options);
     return ship;
   }
 
@@ -210,9 +212,153 @@ function makeSpaceship(shipData = {}, color = shipData.color || defaultHull) {
   const beacon = new THREE.PointLight('#65dfff', 1.8, 3.8);
   beacon.position.set(-2.45, 0.04, 0);
   ship.add(beacon);
-  ship.userData.hullParts = hullParts;
-  ship.userData.baseScale = 1;
-  return ship;
+  return finish();
+}
+
+function addConfiguredModules(ship, shipData, options) {
+  const accessories = Array.isArray(options.accessories) ? options.accessories : [];
+  const hasLighting = options.lighting === 'aurora' || options.lighting === 'stealth';
+  const hasNavigation = options.navigation === 'tactical' || options.navigation === 'quantum';
+  const hasEngineUpgrade = options.engine === 'ion' || options.engine === 'fusion';
+  if (!accessories.length && !hasLighting && !hasNavigation && !hasEngineUpgrade) return;
+
+  const bounds = new THREE.Box3().setFromObject(ship);
+  const size = bounds.getSize(new THREE.Vector3());
+  const center = bounds.getCenter(new THREE.Vector3());
+  const category = shipData.category || '';
+  const vertical = category === 'Cohetes reutilizables';
+  const major = Math.max(size.x, size.y, size.z);
+  const modules = new THREE.Group();
+  modules.name = 'configured-modifications';
+  ship.add(modules);
+
+  function add(geometry, material, position, rotation = [0, 0, 0]) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(...position);
+    mesh.rotation.set(...rotation);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    modules.add(mesh);
+    return mesh;
+  }
+
+  if (accessories.includes('shields')) {
+    const armor = new THREE.MeshStandardMaterial({ color: '#8799a0', metalness: 0.88, roughness: 0.32 });
+    const armorEdge = new THREE.MeshStandardMaterial({ color: '#d9ff55', metalness: 0.48, roughness: 0.28, emissive: '#668020', emissiveIntensity: 0.38 });
+    const thickness = Math.max(0.035, major * 0.012);
+    if (vertical) {
+      for (const side of [-1, 1]) {
+        for (const level of [-0.28, 0.08, 0.4]) {
+          add(new THREE.BoxGeometry(thickness, size.y * 0.12, size.z * 0.48), armor,
+            [center.x + side * size.x * 0.42, center.y + size.y * level, center.z + size.z * 0.24]);
+        }
+      }
+    } else {
+      for (const side of [-1, 1]) {
+        for (const along of [-0.25, 0.25]) {
+          add(new THREE.BoxGeometry(size.x * 0.29, thickness, size.z * 0.76), armor,
+            [center.x + size.x * along, center.y + side * size.y * 0.34, center.z]);
+        }
+      }
+    }
+    add(new THREE.BoxGeometry(Math.max(0.14, size.x * 0.12), thickness * 0.6, thickness * 0.6), armorEdge,
+      [center.x, bounds.max.y + thickness * 0.42, center.z + size.z * 0.2]);
+  }
+
+  if (accessories.includes('drone')) {
+    const droneSize = THREE.MathUtils.clamp(major * 0.085, 0.18, 0.48);
+    const drone = new THREE.Group();
+    const droneHull = new THREE.MeshStandardMaterial({ color: '#b7cbd0', metalness: 0.72, roughness: 0.28 });
+    const droneLight = new THREE.MeshBasicMaterial({ color: '#82f5ff' });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(droneSize * 0.28, 12, 8), droneHull);
+    drone.add(body);
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(droneSize * 0.82, droneSize * 0.07, droneSize * 0.16), droneHull);
+      wing.position.x = side * droneSize * 0.42;
+      drone.add(wing);
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(droneSize * 0.09, 8, 6), droneLight);
+      beacon.position.set(side * droneSize * 0.82, droneSize * 0.05, 0);
+      drone.add(beacon);
+    }
+    drone.position.set(
+      vertical ? bounds.max.x + droneSize * 0.48 : center.x - size.x * 0.18,
+      vertical ? center.y + size.y * 0.08 : bounds.max.y + droneSize * 0.38,
+      center.z + size.z * 0.42
+    );
+    modules.add(drone);
+  }
+
+  if (accessories.includes('lab')) {
+    const moduleWidth = THREE.MathUtils.clamp(major * 0.2, 0.36, 0.95);
+    const moduleHeight = moduleWidth * 0.58;
+    const labHull = new THREE.MeshStandardMaterial({ color: '#728b98', metalness: 0.72, roughness: 0.34 });
+    const labGlass = new THREE.MeshStandardMaterial({ color: '#6edbff', emissive: '#147ca4', emissiveIntensity: 1.15, metalness: 0.35, roughness: 0.18 });
+    const labPosition = vertical
+      ? [bounds.min.x - moduleWidth * 0.42, center.y - size.y * 0.08, center.z]
+      : [center.x + size.x * 0.08, bounds.min.y - moduleHeight * 0.22, center.z];
+    add(new THREE.BoxGeometry(moduleWidth, moduleHeight, moduleWidth * 0.82), labHull, labPosition);
+    add(new THREE.BoxGeometry(moduleWidth * 0.52, moduleHeight * 0.28, moduleWidth * 0.84), labGlass,
+      [labPosition[0], labPosition[1] + moduleHeight * 0.12, labPosition[2] + moduleWidth * 0.025]);
+    add(new THREE.CylinderGeometry(moduleWidth * 0.018, moduleWidth * 0.018, moduleHeight * 0.82, 6), labHull,
+      [labPosition[0] + moduleWidth * 0.34, labPosition[1] + moduleHeight * 0.83, labPosition[2]]);
+  }
+
+  if (hasNavigation) {
+    const mastHeight = THREE.MathUtils.clamp(size.y * 0.2, 0.28, 0.72);
+    const navigationMaterial = new THREE.MeshStandardMaterial({
+      color: options.navigation === 'tactical' ? '#d9ff55' : '#74dfff',
+      emissive: options.navigation === 'tactical' ? '#6d8d1d' : '#176a91',
+      emissiveIntensity: 0.9,
+      metalness: 0.62,
+      roughness: 0.28
+    });
+    const mastBase = bounds.max.y;
+    add(new THREE.CylinderGeometry(0.025, 0.04, mastHeight, 8), navigationMaterial,
+      [center.x, mastBase + mastHeight * 0.5, center.z]);
+    add(new THREE.CylinderGeometry(mastHeight * 0.24, mastHeight * 0.32, 0.055, 14), navigationMaterial,
+      [center.x, mastBase + mastHeight * 0.96, center.z]);
+    add(new THREE.TorusGeometry(mastHeight * 0.31, 0.014, 5, 24), navigationMaterial,
+      [center.x, mastBase + mastHeight * 0.96, center.z], [Math.PI / 2, 0, 0]);
+  }
+
+  if (hasLighting) {
+    const color = options.lighting === 'aurora' ? '#62f2dc' : '#a58aff';
+    const stripMaterial = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: options.lighting === 'aurora' ? 0.95 : 0.68 });
+    const strip = Math.max(0.025, major * 0.009);
+    if (vertical) {
+      for (const side of [-1, 1]) {
+        add(new THREE.BoxGeometry(strip, size.y * 0.42, strip), stripMaterial,
+          [center.x + side * size.x * 0.38, center.y, bounds.max.z + strip * 0.2]);
+      }
+    } else {
+      for (const side of [-1, 1]) {
+        add(new THREE.BoxGeometry(size.x * 0.58, strip, strip), stripMaterial,
+          [center.x, center.y + side * size.y * 0.18, bounds.max.z + strip * 0.25]);
+      }
+    }
+    const glow = new THREE.PointLight(color, options.lighting === 'aurora' ? 0.8 : 0.32, major * 2.4);
+    glow.position.set(center.x, center.y, bounds.max.z + major * 0.12);
+    modules.add(glow);
+  }
+
+  if (hasEngineUpgrade) {
+    const ion = options.engine === 'ion';
+    const engineUpgrade = new THREE.MeshStandardMaterial({
+      color: ion ? '#79e5ff' : '#ffd17c',
+      emissive: ion ? '#188bb5' : '#b95521',
+      emissiveIntensity: ion ? 1.7 : 1.3,
+      metalness: 0.55,
+      roughness: 0.24
+    });
+    const radius = Math.max(0.12, Math.min(size.y, size.z) * 0.34);
+    if (vertical) {
+      add(new THREE.TorusGeometry(radius, radius * 0.09, 6, 28), engineUpgrade,
+        [center.x, bounds.min.y + radius * 0.18, center.z], [Math.PI / 2, 0, 0]);
+    } else {
+      add(new THREE.TorusGeometry(radius, radius * 0.09, 6, 28), engineUpgrade,
+        [bounds.min.x - radius * 0.12, center.y, center.z], [0, Math.PI / 2, 0]);
+    }
+  }
 }
 
 function makeStars(scene, count = 620) {
@@ -228,6 +374,10 @@ function makeStars(scene, count = 620) {
   const stars = new THREE.Points(geometry, material);
   scene.add(stars);
   sceneStars.push(stars);
+}
+
+function configurationKey(ship, options = {}) {
+  return `${ship.id || ''}:${JSON.stringify(options)}`;
 }
 
 function buildScene(canvas, { hangar = false, interactive = false, scale = 1, transparent = false, stars = 520, shipData = window.ORBITA_SHIPS?.[0] } = {}) {
@@ -275,11 +425,13 @@ function buildScene(canvas, { hangar = false, interactive = false, scale = 1, tr
     }
   }
 
-  const ship = makeSpaceship(shipData || {});
+  const initialShip = shipData || {};
+  const shipOptions = {};
+  const ship = makeSpaceship(initialShip, initialShip.color || defaultHull, shipOptions);
   ship.scale.setScalar(scale);
   ship.position.y = hangar ? 0.05 : -0.02;
   scene.add(ship);
-  const state = { canvas, scene, camera, renderer, ship, hangar, interactive, baseScale: scale, dragging: false, lastX: 0, lastY: 0, pointerId: null, targetZoom: camera.position.z, targetPitch: 0, targetYaw: 0, autoYaw: 0, width: 0, height: 0 };
+  const state = { canvas, scene, camera, renderer, ship, shipData: initialShip, shipOptions, configKey: configurationKey(initialShip, shipOptions), hangar, interactive, baseScale: scale, dragging: false, lastX: 0, lastY: 0, pointerId: null, targetZoom: camera.position.z, targetPitch: 0, targetYaw: 0, autoYaw: 0, width: 0, height: 0 };
   canvasScenes.push(state);
   if (interactive) attachControls(state);
   resizeScene(state);
@@ -350,16 +502,44 @@ function disposeShip(ship) {
 
 function setSelectedShip(ship, options = {}) {
   if (!ship) return;
+  const shipOptions = options || {};
   canvasScenes.forEach(state => {
     state.scene.remove(state.ship);
     disposeShip(state.ship);
-    state.ship = makeSpaceship(ship, options.color || ship.color || defaultHull);
+    state.ship = makeSpaceship(ship, shipOptions.color || ship.color || defaultHull, shipOptions);
     state.ship.scale.setScalar(state.hangar ? 1.08 : state.baseScale);
     state.ship.position.y = state.hangar ? 0.05 : -0.02;
     state.scene.add(state.ship);
+    state.shipData = ship;
+    state.shipOptions = shipOptions;
+    state.configKey = configurationKey(ship, shipOptions);
     state.targetYaw = 0;
     state.targetPitch = ship.category === 'Cohetes reutilizables' ? -0.62 : 0;
     state.autoYaw = 0;
+  });
+}
+
+function setShipConfiguration(ship, options = {}) {
+  if (!ship) return;
+  const shipOptions = options || {};
+  const nextConfigKey = configurationKey(ship, shipOptions);
+  canvasScenes.forEach(state => {
+    if (state.shipData?.id !== ship.id || state.configKey === nextConfigKey) return;
+
+    const previousShip = state.ship;
+    const rotation = previousShip.rotation.clone();
+    const position = previousShip.position.clone();
+    const nextShip = makeSpaceship(ship, shipOptions.color || ship.color || defaultHull, shipOptions);
+    nextShip.scale.setScalar(state.hangar ? 1.08 : state.baseScale);
+    nextShip.rotation.copy(rotation);
+    nextShip.position.copy(position);
+
+    state.scene.remove(previousShip);
+    disposeShip(previousShip);
+    state.scene.add(nextShip);
+    state.ship = nextShip;
+    state.shipOptions = shipOptions;
+    state.configKey = nextConfigKey;
   });
 }
 
@@ -390,6 +570,7 @@ try {
   canvasScenes.forEach(state => resizeObserver.observe(state.canvas.parentElement));
   window.addEventListener('resize', () => canvasScenes.forEach(resizeScene), { passive: true });
   document.addEventListener('orbita:ship-selected', event => setSelectedShip(event.detail.ship, event.detail.options));
+  document.addEventListener('orbita:ship-config', event => setShipConfiguration(event.detail.ship, event.detail.options));
   document.addEventListener('orbita:ship-color', event => setShipColor(event.detail.color));
   animate();
   document.dispatchEvent(new Event('orbita:3d-ready'));

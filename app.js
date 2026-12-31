@@ -144,6 +144,10 @@
     document.dispatchEvent(new CustomEvent('orbita:ship-color', { detail: { color } }));
   }
 
+  function emitConfiguration(ship, options) {
+    document.dispatchEvent(new CustomEvent('orbita:ship-config', { detail: { ship, options } }));
+  }
+
   function updateNameplates(ship) {
     if (!ship) return;
     $('#viewerManufacturer').textContent = ship.brand.toUpperCase();
@@ -198,6 +202,7 @@
     if (!selectedShip) return;
     const options = getCurrentOptions();
     $('#configPrice').textContent = money(configuredPrice(selectedShip, options));
+    emitConfiguration(selectedShip, options);
     emitColor(options.color);
   }
 

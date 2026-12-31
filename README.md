@@ -20,6 +20,7 @@ Abre `http://localhost:8000`. Three.js y las tipografías se cargan desde sus CD
 - Filtra la colección 3D por clase, fabricante, velocidad y capacidad.
 - Abre una ficha, gira el modelo con el ratón o el tacto y usa la rueda para acercarte.
 - Configura color, motor, combustible, interior, asientos, navegación, iluminación y accesorios.
+- Observa las mejoras del configurador en los modelos 3D al instante: blindaje, dron explorador, laboratorio, navegación mejorada, iluminación y motores modificados.
 - Guarda una configuración en la colección local mediante `localStorage`.
 
 La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d.js`. El visualizador 3D genera una silueta distinta para cada clase mediante geometrías de Three.js. Incluye el cohete reutilizable Asterion R-9, de morro redondeado y nueve motores, y modelos 3D diferenciados de satélites militares no armados y satélites civiles; no necesita modelos externos.
