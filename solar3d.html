@@ -26,12 +26,26 @@
         <p class="panel-footnote">La simulación mantiene el movimiento orbital durante el viaje.</p>
       </section>
       <section class="ship-panel" id="shipPanel" aria-live="polite" hidden>
-        <div class="panel-kicker"><span class="panel-pulse"></span> OBJETO EN TRÁNSITO <span id="shipIndex">NAVE 01 / 08</span></div>
+        <div class="panel-kicker"><span class="panel-pulse"></span> OBJETO EN TRÁNSITO <span id="shipIndex">OBJETO 01 / 10</span></div>
+        <label class="ship-selector-label" for="spacecraftSelect">SELECCIONAR VEHÍCULO</label>
+        <select id="spacecraftSelect" class="ship-selector" aria-label="Seleccionar vehículo espacial"></select>
         <div class="panel-title-row"><div><p class="planet-type" id="shipType">EXPLORACIÓN</p><h2 id="shipName">Kepler Scout</h2></div><span class="ship-panel-symbol">⌁</span></div>
         <p class="ship-description" id="shipDescription"></p>
-        <dl class="planet-facts"><div><dt>VELOCIDAD ORBITAL</dt><dd id="shipVelocity">7,8 km/s</dd></div><div><dt>ORBITA ALREDEDOR DE</dt><dd id="shipOrbitTarget">Tierra</dd></div><div><dt>ESCALA</dt><dd id="shipSizeLabel">NAVE LIGERA</dd></div></dl>
-        <div class="ship-panel-actions"><button class="ship-action" id="followShip" type="button">SEGUIR NAVE <span>↗</span></button><button class="ship-action ship-path-toggle" id="toggleShipOrbit" type="button">OCULTAR ÓRBITA <span>◉</span></button></div>
+        <div class="ship-panel-actions"><button class="ship-action" id="followShip" type="button" aria-pressed="false">VIAJAR CON LA NAVE <span>↗</span></button><button class="ship-action ship-path-toggle" id="toggleShipOrbit" type="button">OCULTAR ÓRBITA <span>◉</span></button></div>
+        <nav class="ship-camera-modes" aria-label="Perspectiva de cámara">
+          <button type="button" data-follow-view="rear">VISTA TRASERA</button><button type="button" data-follow-view="side">VISTA LATERAL</button>
+          <button type="button" data-follow-view="top">VISTA SUPERIOR</button><button type="button" data-follow-view="free">VISTA LIBRE</button>
+        </nav>
+        <button class="ship-action ship-leave-follow" id="leaveFollow" type="button" disabled>DEJAR DE SEGUIR <span>↙</span></button>
         <button class="ship-dismiss" id="closeShipPanel" type="button">CERRAR FICHA <span>×</span></button>
+        <dl class="planet-facts ship-facts">
+          <div><dt>AGENCIA</dt><dd id="shipAgency"></dd></div><div><dt>PAÍS DE ORIGEN</dt><dd id="shipCountry"></dd></div>
+          <div><dt>LANZAMIENTO</dt><dd id="shipLaunchDate"></dd></div><div><dt>ESTADO DE MISIÓN</dt><dd id="shipMissionState"></dd></div>
+          <div><dt>VELOCIDAD SIMULADA</dt><dd id="shipVelocity"></dd></div><div><dt>DISTANCIA A LA TIERRA</dt><dd id="shipEarthDistance"></dd></div>
+          <div><dt>DISTANCIA AL SOL</dt><dd id="shipSunDistance"></dd></div><div><dt>ÓRBITA ALREDEDOR DE</dt><dd id="shipOrbitTarget">Tierra</dd></div>
+          <div><dt>DESTINO</dt><dd id="shipDestination"></dd></div><div><dt>CLASE</dt><dd id="shipSizeLabel">NAVE LIGERA</dd></div>
+        </dl>
+        <p class="ship-simulated-note">DATOS Y DISTANCIAS SIMULADOS · ESCALA VISUAL</p>
       </section>
       <div class="planet-nameplate" id="planetNameplate"><span>ACERCAMIENTO COMPLETADO</span><strong id="nameplateName">TIERRA</strong></div>
       <div class="system-readout"><span>HELIOCENTRIC VIEW / SOL-01</span><span id="cameraReadout">CAM 01 · SISTEMA COMPLETO</span></div>

@@ -27,3 +27,20 @@
 .spacecraft-marker[hidden]{display:none}
 @media(max-width:850px){.ship-panel{left:3%;width:300px;padding:19px}.simulation-speed{left:3%;bottom:130px}}
 @media(max-width:620px){.ship-panel{top:auto;bottom:80px;left:4%;right:4%;width:auto;max-height:53vh;overflow:auto;padding:16px 18px;transform:translateY(10px)}.ship-panel.is-visible{transform:translateY(0)}.ship-description{margin:9px 0 11px}.ship-panel-actions{margin-top:11px}.ship-dismiss{margin-top:4px}.simulation-speed{left:4%;bottom:77px;width:165px;padding:8px 10px}.simulation-speed label{font-size:6px}.universe.is-focused .simulation-speed{opacity:0}}
+.ship-panel{width:min(390px,36vw);max-height:84vh;overflow-y:auto;scrollbar-color:#45636d transparent;scrollbar-width:thin}
+.ship-selector-label{display:block;margin:15px 0 6px;color:#718a8d;font:7px var(--mono);letter-spacing:.11em}
+.ship-selector{width:100%;padding:8px 9px;border:1px solid #78e6ff35;background:#08131c;color:#dcebed;font:9px var(--mono)}
+.ship-selector:focus-visible,.ship-camera-modes button:focus-visible,.ship-leave-follow:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.ship-facts>div{padding:7px 0}
+.ship-facts dd{max-width:62%;font-size:8px;line-height:1.5}
+.ship-simulated-note{margin:10px 0 0;color:#91aaa9;font:7px var(--mono);letter-spacing:.06em}
+.ship-camera-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ship-camera-modes button{min-height:33px;border:1px solid #78e6ff2b;background:#78e6ff08;color:#9eb8bc;cursor:pointer;font:7px var(--mono);letter-spacing:.05em}
+.ship-camera-modes button:hover,.ship-camera-modes button.is-active{border-color:#d9ff5580;background:#d9ff5510;color:var(--lime)}
+.ship-leave-follow{width:100%;margin-top:7px;text-align:left}
+.ship-leave-follow span{float:right;color:var(--lime)}
+.spacecraft-marker{width:22px;height:22px}
+.spacecraft-marker.is-selected{border-color:var(--lime);background:#243b24;box-shadow:0 0 18px #d9ff5599;transform:translate(-50%,-50%) scale(1.35)}
+.spacecraft-marker.is-selected::after{background:var(--lime);box-shadow:0 0 9px var(--lime)}
+@media(max-width:850px){.ship-panel{width:320px;max-height:82vh}}
+@media(max-width:620px){.ship-panel{width:auto;max-height:58vh}.ship-selector-label{margin-top:10px}.ship-facts>div{padding:6px 0}.ship-camera-modes button{min-height:30px}}
