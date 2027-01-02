@@ -67,7 +67,7 @@
         <label>CAPACIDAD<select name="capacity" id="filterCapacity"><option value="0">Cualquier capacidad</option><option value="2">2+ unidades</option><option value="4">4+ unidades</option><option value="8">8+ unidades</option></select></label>
         <button class="filter-reset" id="resetFilters" type="button">REINICIAR ↺</button>
       </form>
-      <div class="catalog-meta"><p id="resultCount" aria-live="polite">Cargando flota…</p><span>PRECIOS EN CRÉDITOS ESPACIALES (CR)</span></div>
+      <div class="catalog-meta"><p id="resultCount" aria-live="polite">Cargando flota…</p><span>PRECIOS EN CRÉDITOS ESPACIALES (CR)</span><span id="catalogSource" role="status">CATÁLOGO LOCAL</span></div>
       <div class="ship-grid" id="shipGrid"></div>
       <p class="catalog-empty" id="emptyResults" hidden>No hay naves con esos filtros. Ajusta la búsqueda para ampliar tu horizonte.</p>
     </section>
@@ -130,6 +130,7 @@
   <dialog class="success-dialog" id="successDialog"><div class="success-content"><span class="success-star">✦</span><p class="eyebrow">MISIÓN CONFIRMADA · ORBITA</p><h2>¡ENHORABUENA,<br><em>COMANDANTE!</em></h2><p>Tu nuevo vehículo espacial está listo para comenzar su próxima misión.</p><div class="success-reference" id="orderReference"></div><button class="button button-primary" id="finishPurchase" type="button">VOLVER A LA FLOTA <span>↗</span></button><small>Esta compra ha sido simulada. No se ha realizado ningún pago.</small></div></dialog>
   <dialog class="ship-dialog" id="shipDialog" aria-labelledby="shipDialogTitle"><div class="ship-dialog-panel"><button class="icon-close ship-close" id="closeShipDialog" type="button" aria-label="Cerrar visor">×</button><div class="ship-dialog-stage"><canvas id="detailCanvas" aria-label="Modelo 3D de la nave seleccionada"></canvas><span>MODELO 3D INTERACTIVO · ARRASTRA PARA GIRAR</span></div><div class="ship-dialog-info"><p class="eyebrow" id="shipDialogManufacturer">ORBITA</p><h2 id="shipDialogTitle">Nave espacial</h2><p id="shipDialogDescription"></p><div class="ship-dialog-specs" id="shipDialogSpecs"></div><div class="ship-dialog-actions"><strong id="shipDialogPrice"></strong><button class="button button-outline" id="shipDialogConfigure" type="button">CONFIGURAR</button><button class="button button-primary" id="shipDialogAdd" type="button">AÑADIR AL CARRITO <span>↗</span></button></div></div></div></dialog>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="api-config.js"></script>
   <script src="ships.js"></script>
   <script src="app.js"></script>
   <script type="module" src="dealership-3d.js"></script>

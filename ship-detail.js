@@ -174,15 +174,21 @@ async function loadShip() {
     return;
   }
 
-  try {
-    let ships = window.ORBITA_SHIPS;
-    if (apiUrl) {
-      const response = await fetch(apiUrl);
-      if (!response.ok) throw new Error(`API ${response.status}`);
-      ships = await response.json();
+  let ships = Array.isArray(window.ORBITA_SHIPS) ? window.ORBITA_SHIPS : [];
+  if (apiUrl) {
+    try {
+      const response = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`API Gateway respondió ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('La API no respondió con una lista de vehículos.');
+      ships = data;
+    } catch (error) {
+      console.warn('No se pudo cargar la ficha desde AWS; se usará la colección local.', error);
     }
+  }
 
-    const ship = ships.find(item => String(item.id) === shipId);
+  try {
+    const ship = ships.find(item => String(item.id) === shipId) || (window.ORBITA_SHIPS || []).find(item => String(item.id) === shipId);
     if (!ship) {
       renderUnavailable('No encontramos esa unidad.');
       return;

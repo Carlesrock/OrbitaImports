@@ -1,10 +1,328 @@
 {
   "CarsTable": [
-    {"PutRequest":{"Item":{"id":{"S":"or-pioneer-x1"},"brand":{"S":"ORBITA"},"model":{"S":"Pioneer X1"},"year":{"N":"2026"},"category":{"S":"Naves"},"country":{"S":"Orbital"},"city":{"S":"Sector Europa"},"price":{"N":"14800000"},"range":{"S":"12.000 km"},"fuel":{"S":"Propulsión iónica"},"capacity":{"S":"4 tripulantes"},"mission":{"S":"Exploración y transporte entre estaciones orbitales."},"description":{"S":"Nave de exploración de largo alcance, diseñada para misiones ágiles entre estaciones y puestos orbitales."},"color":{"S":"#d9ff55"}}}},
-    {"PutRequest":{"Item":{"id":{"S":"lx-starling-r3"},"brand":{"S":"LUNEX"},"model":{"S":"Starling R3"},"year":{"N":"2025"},"category":{"S":"Cohetes"},"country":{"S":"Lunar"},"city":{"S":"Base Serenitatis"},"price":{"N":"6800000"},"range":{"S":"Órbita lunar"},"fuel":{"S":"Hidrógeno líquido"},"capacity":{"S":"18.000 kg de carga"},"mission":{"S":"Lanzamiento de carga y suministros a órbita lunar."},"description":{"S":"Lanzador reutilizable de dos etapas preparado para desplegar carga y módulos de suministro en la órbita lunar."},"color":{"S":"#91a9b0"}}}},
-    {"PutRequest":{"Item":{"id":{"S":"nv-habitat-9"},"brand":{"S":"NOVAFORGE"},"model":{"S":"Habitat IX"},"year":{"N":"2024"},"category":{"S":"Hábitats"},"country":{"S":"Orbital"},"city":{"S":"Órbita baja"},"price":{"N":"23200000"},"range":{"S":"12 tripulantes"},"fuel":{"S":"Panel solar"},"capacity":{"S":"12 tripulantes"},"mission":{"S":"Estancia científica de larga duración en órbita baja."},"description":{"S":"Hábitat modular con sistemas de soporte vital y energía solar para expediciones científicas de larga duración."},"color":{"S":"#a4b9ad"}}}},
-    {"PutRequest":{"Item":{"id":{"S":"cr-observer-s7"},"brand":{"S":"CYGNUS"},"model":{"S":"Observer S7"},"year":{"N":"2026"},"category":{"S":"Satélites"},"country":{"S":"Deep space"},"city":{"S":"Red EUREKA"},"price":{"N":"4200000"},"range":{"S":"Alta resolución"},"fuel":{"S":"Eléctrico"},"capacity":{"S":"1.200 kg de carga útil"},"mission":{"S":"Observación remota y transmisión de datos científicos."},"description":{"S":"Plataforma de observación de alta resolución con comunicaciones de largo alcance y carga útil configurable."},"color":{"S":"#789ca8"}}}},
-    {"PutRequest":{"Item":{"id":{"S":"ae-pathfinder"},"brand":{"S":"AETHRA"},"model":{"S":"Pathfinder II"},"year":{"N":"2025"},"category":{"S":"Naves"},"country":{"S":"Marciano"},"city":{"S":"Ruta Ares"},"price":{"N":"31800000"},"range":{"S":"450.000 km"},"fuel":{"S":"Fusión híbrida"},"capacity":{"S":"6 tripulantes"},"mission":{"S":"Transporte de tripulación y carga en rutas interplanetarias."},"description":{"S":"Vehículo interplanetario de gran autonomía con espacio para tripulación, carga y equipo de misión."},"color":{"S":"#c5b89a"}}}},
-    {"PutRequest":{"Item":{"id":{"S":"ki-horizon-s"},"brand":{"S":"KIMERA"},"model":{"S":"Horizon S"},"year":{"N":"2023"},"category":{"S":"Satélites"},"country":{"S":"Orbital"},"city":{"S":"Órbita polar"},"price":{"N":"8900000"},"range":{"S":"Cartografía global"},"fuel":{"S":"Xenón"},"capacity":{"S":"860 kg de carga útil"},"mission":{"S":"Cartografía orbital y monitorización de sistemas planetarios."},"description":{"S":"Satélite de cartografía equipado para observar grandes superficies y realizar seguimiento orbital continuado."},"color":{"S":"#8799a3"}}}}
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "or-pioneer-x1"
+          },
+          "brand": {
+            "S": "ORBITA"
+          },
+          "model": {
+            "S": "Pioneer X1"
+          },
+          "year": {
+            "N": "2026"
+          },
+          "category": {
+            "S": "Naves"
+          },
+          "country": {
+            "S": "Orbital"
+          },
+          "city": {
+            "S": "Sector Europa"
+          },
+          "price": {
+            "N": "14800000"
+          },
+          "range": {
+            "S": "12.000 km"
+          },
+          "fuel": {
+            "S": "Propulsión iónica"
+          },
+          "capacity": {
+            "S": "4 tripulantes"
+          },
+          "mission": {
+            "S": "Exploración y transporte entre estaciones orbitales."
+          },
+          "description": {
+            "S": "Nave de exploración de largo alcance, diseñada para misiones ágiles entre estaciones y puestos orbitales."
+          },
+          "color": {
+            "S": "#d9ff55"
+          },
+          "maxSpeed": {
+            "N": "42000"
+          },
+          "capacityCount": {
+            "N": "4"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "lx-starling-r3"
+          },
+          "brand": {
+            "S": "LUNEX"
+          },
+          "model": {
+            "S": "Starling R3"
+          },
+          "year": {
+            "N": "2025"
+          },
+          "category": {
+            "S": "Cohetes"
+          },
+          "country": {
+            "S": "Lunar"
+          },
+          "city": {
+            "S": "Base Serenitatis"
+          },
+          "price": {
+            "N": "6800000"
+          },
+          "range": {
+            "S": "Órbita lunar"
+          },
+          "fuel": {
+            "S": "Hidrógeno líquido"
+          },
+          "capacity": {
+            "S": "18.000 kg de carga"
+          },
+          "mission": {
+            "S": "Lanzamiento de carga y suministros a órbita lunar."
+          },
+          "description": {
+            "S": "Lanzador reutilizable de dos etapas preparado para desplegar carga y módulos de suministro en la órbita lunar."
+          },
+          "color": {
+            "S": "#91a9b0"
+          },
+          "maxSpeed": {
+            "N": "42000"
+          },
+          "capacityCount": {
+            "N": "2"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "nv-habitat-9"
+          },
+          "brand": {
+            "S": "NOVAFORGE"
+          },
+          "model": {
+            "S": "Habitat IX"
+          },
+          "year": {
+            "N": "2024"
+          },
+          "category": {
+            "S": "Hábitats"
+          },
+          "country": {
+            "S": "Orbital"
+          },
+          "city": {
+            "S": "Órbita baja"
+          },
+          "price": {
+            "N": "23200000"
+          },
+          "range": {
+            "S": "12 tripulantes"
+          },
+          "fuel": {
+            "S": "Panel solar"
+          },
+          "capacity": {
+            "S": "12 tripulantes"
+          },
+          "mission": {
+            "S": "Estancia científica de larga duración en órbita baja."
+          },
+          "description": {
+            "S": "Hábitat modular con sistemas de soporte vital y energía solar para expediciones científicas de larga duración."
+          },
+          "color": {
+            "S": "#a4b9ad"
+          },
+          "maxSpeed": {
+            "N": "28000"
+          },
+          "capacityCount": {
+            "N": "12"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "cr-observer-s7"
+          },
+          "brand": {
+            "S": "CYGNUS"
+          },
+          "model": {
+            "S": "Observer S7"
+          },
+          "year": {
+            "N": "2026"
+          },
+          "category": {
+            "S": "Satélites"
+          },
+          "country": {
+            "S": "Deep space"
+          },
+          "city": {
+            "S": "Red EUREKA"
+          },
+          "price": {
+            "N": "4200000"
+          },
+          "range": {
+            "S": "Alta resolución"
+          },
+          "fuel": {
+            "S": "Eléctrico"
+          },
+          "capacity": {
+            "S": "1.200 kg de carga útil"
+          },
+          "mission": {
+            "S": "Observación remota y transmisión de datos científicos."
+          },
+          "description": {
+            "S": "Plataforma de observación de alta resolución con comunicaciones de largo alcance y carga útil configurable."
+          },
+          "color": {
+            "S": "#789ca8"
+          },
+          "maxSpeed": {
+            "N": "27800"
+          },
+          "capacityCount": {
+            "N": "6"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "ae-pathfinder"
+          },
+          "brand": {
+            "S": "AETHRA"
+          },
+          "model": {
+            "S": "Pathfinder II"
+          },
+          "year": {
+            "N": "2025"
+          },
+          "category": {
+            "S": "Naves"
+          },
+          "country": {
+            "S": "Marciano"
+          },
+          "city": {
+            "S": "Ruta Ares"
+          },
+          "price": {
+            "N": "31800000"
+          },
+          "range": {
+            "S": "450.000 km"
+          },
+          "fuel": {
+            "S": "Fusión híbrida"
+          },
+          "capacity": {
+            "S": "6 tripulantes"
+          },
+          "mission": {
+            "S": "Transporte de tripulación y carga en rutas interplanetarias."
+          },
+          "description": {
+            "S": "Vehículo interplanetario de gran autonomía con espacio para tripulación, carga y equipo de misión."
+          },
+          "color": {
+            "S": "#c5b89a"
+          },
+          "maxSpeed": {
+            "N": "45000"
+          },
+          "capacityCount": {
+            "N": "6"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "ki-horizon-s"
+          },
+          "brand": {
+            "S": "KIMERA"
+          },
+          "model": {
+            "S": "Horizon S"
+          },
+          "year": {
+            "N": "2023"
+          },
+          "category": {
+            "S": "Satélites"
+          },
+          "country": {
+            "S": "Orbital"
+          },
+          "city": {
+            "S": "Órbita polar"
+          },
+          "price": {
+            "N": "8900000"
+          },
+          "range": {
+            "S": "Cartografía global"
+          },
+          "fuel": {
+            "S": "Xenón"
+          },
+          "capacity": {
+            "S": "860 kg de carga útil"
+          },
+          "mission": {
+            "S": "Cartografía orbital y monitorización de sistemas planetarios."
+          },
+          "description": {
+            "S": "Satélite de cartografía equipado para observar grandes superficies y realizar seguimiento orbital continuado."
+          },
+          "color": {
+            "S": "#8799a3"
+          },
+          "maxSpeed": {
+            "N": "27500"
+          },
+          "capacityCount": {
+            "N": "6"
+          }
+        }
+      }
+    }
   ]
 }

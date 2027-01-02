@@ -27,4 +27,14 @@ La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d
 
 ## Despliegue estático en AWS
 
-El repositorio también incluye un ejemplo de infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). Para desplegar esa demo, instala y configura AWS CLI y AWS SAM, ejecuta `sam build` y después `sam deploy --guided`. La página ORBITA actual es una demostración local autónoma y no requiere ni utiliza ese endpoint para completar la experiencia de compra.
+El repositorio incluye infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). El catálogo usa `GET /cars`; la Lambda consulta `CarsTable` y devuelve el inventario como JSON. El permiso IAM de la función es de solo lectura: el carrito y las configuraciones siguen guardándose localmente en el navegador.
+
+## Conectar el catálogo con AWS
+
+1. Instala y configura AWS CLI y AWS SAM.
+2. Desde esta carpeta ejecuta `sam build` y luego `sam deploy --guided`.
+3. Copia el valor `ApiURL` que muestra el despliegue en `api-config.js`, por ejemplo: `window.ORBITA_API_URL = 'https://<api-id>.execute-api.<region>.amazonaws.com/prod/cars';`.
+4. Si quieres cargar datos de ejemplo, importa `events/seed.json` en la tabla física cuyo nombre devuelve `TableName`. El JSON de ejemplo usa `CarsTable` como nombre lógico; cambia esa clave superior por el nombre físico antes de importarlo.
+5. Publica también `api-config.js` junto con los demás archivos del sitio. Sin URL configurada, el catálogo conserva `ships.js` como modo local de demostración; si la API falla, vuelve a esa colección y lo indica en pantalla.
+
+La tabla usa `id` (String) como clave de partición y guarda atributos flexibles por vehículo: `brand`, `model`, `category`, `price`, `maxSpeed`, `capacityCount`, `passengers`, `range`, `fuel`, `capacity`, `mission`, `description` y `color`. La consulta admite parámetros opcionales `brand`/`manufacturer`, `model`, `country`, `category`, `maxPrice`, `minSpeed` y `minCapacity`.

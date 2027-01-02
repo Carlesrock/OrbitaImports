@@ -1,11 +1,56 @@
-import json, os, boto3
+import json
+import os
 from decimal import Decimal
-table=boto3.resource('dynamodb').Table(os.environ['TABLE_NAME'])
+
+import boto3
+
+
+table = boto3.resource('dynamodb').Table(os.environ['TABLE_NAME'])
+
+
+def _number(value, default=0):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _matches_text(value, query):
+    return not query or query.casefold() in str(value or '').casefold()
+
+
 def handler(event, context):
-    q=event.get('queryStringParameters') or {}
-    items=table.scan().get('Items',[])
-    for key in ('brand','model','country','category'):
-        if q.get(key): items=[x for x in items if q[key].lower() in str(x.get(key,'')).lower()]
-    if q.get('maxPrice'): items=[x for x in items if float(x.get('price',0))<=float(q['maxPrice'])]
-    body=json.dumps(items,default=lambda x: float(x) if isinstance(x,Decimal) else str(x))
-    return {'statusCode':200,'headers':{'Content-Type':'application/json','Access-Control-Allow-Origin':'*'},'body':body}
+    params = event.get('queryStringParameters') or {}
+    brand = params.get('brand') or params.get('manufacturer')
+
+    scan_args = {}
+    items = []
+    while True:
+        page = table.scan(**scan_args)
+        items.extend(page.get('Items', []))
+        last_key = page.get('LastEvaluatedKey')
+        if not last_key:
+            break
+        scan_args['ExclusiveStartKey'] = last_key
+
+    items = [item for item in items if
+        _matches_text(item.get('brand'), brand) and
+        _matches_text(item.get('model'), params.get('model')) and
+        _matches_text(item.get('country'), params.get('country')) and
+        _matches_text(item.get('category'), params.get('category')) and
+        (not params.get('maxPrice') or _number(item.get('price')) <= _number(params.get('maxPrice'))) and
+        (not params.get('minSpeed') or _number(item.get('maxSpeed', item.get('speed'))) >= _number(params.get('minSpeed'))) and
+        (not params.get('minCapacity') or _number(item.get('capacityCount', item.get('capacity'))) >= _number(params.get('minCapacity')))
+    ]
+
+    body = json.dumps(items, default=lambda value: float(value) if isinstance(value, Decimal) else str(value))
+    return {
+        'statusCode': 200,
+        'headers': {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET,OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type,Accept'
+        },
+        'body': body
+    }

@@ -1,5 +1,6 @@
 (() => {
-  const ships = Array.isArray(window.ORBITA_SHIPS) ? window.ORBITA_SHIPS : [];
+  let ships = Array.isArray(window.ORBITA_SHIPS) ? [...window.ORBITA_SHIPS] : [];
+  const apiUrl = String(window.ORBITA_API_URL || '').trim();
   const CART_KEY = 'orbita-cart-v1';
   const CONFIG_KEY = 'orbita-config-v1';
   const accessoryPrices = { shields: 640000, drone: 280000, lab: 1100000 };
@@ -117,8 +118,69 @@
   function populateFilters() {
     const categories = [...new Set(ships.map(ship => ship.category))];
     const brands = [...new Set(ships.map(ship => ship.brand))];
+    $('#filterCategory').length = 1;
+    $('#filterManufacturer').length = 1;
     $('#filterCategory').innerHTML += categories.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
     $('#filterManufacturer').innerHTML += brands.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+  }
+
+  function normalizeApiShip(item) {
+    const category = String(item.category || 'Naves');
+    const capacityText = String(item.passengers || item.capacity || 'Consultar capacidad');
+    const capacityMatch = capacityText.normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/\b(\d+)\s*(?:tripulantes|pasajeros|unidades|modulos|instrumentos)\b/i);
+    const localMatch = ships.find(ship => ship.id === String(item.id || ''));
+    const numericCapacity = Number(item.capacityCount ?? (capacityMatch ? capacityMatch[1] : localMatch?.capacity ?? 2));
+    return {
+      ...localMatch,
+      ...item,
+      id: String(item.id || localMatch?.id || ''),
+      brand: String(item.brand || item.manufacturer || localMatch?.brand || 'ORBITA'),
+      model: String(item.model || item.name || localMatch?.model || 'Vehículo espacial'),
+      year: Number(item.year || localMatch?.year || 2150),
+      category,
+      country: String(item.country || item.location || localMatch?.country || 'Órbita'),
+      city: String(item.city || item.location || localMatch?.city || 'Base ORBITA'),
+      price: Number(item.price ?? localMatch?.price ?? 0),
+      maxSpeed: Number(item.maxSpeed ?? item.speed ?? localMatch?.maxSpeed ?? 0),
+      range: String(item.range || localMatch?.range || 'Consultar autonomía'),
+      fuel: String(item.fuel || localMatch?.fuel || 'Consultar propulsión'),
+      capacity: Math.max(2, Math.min(32, Number.isFinite(numericCapacity) ? numericCapacity : 2)),
+      passengers: capacityText,
+      mission: String(item.mission || localMatch?.mission || 'Consulta con ORBITA para definir el perfil de misión.'),
+      description: String(item.description || localMatch?.description || 'Vehículo espacial disponible para una misión configurable.'),
+      color: /^#[\da-f]{6}$/i.test(item.color || '') ? item.color : (localMatch?.color || '#d9e3e5')
+    };
+  }
+
+  async function loadApiCatalog() {
+    const source = $('#catalogSource');
+    if (!apiUrl) {
+      source.textContent = 'CATÁLOGO LOCAL DE DEMOSTRACIÓN';
+      return;
+    }
+    source.textContent = 'CONECTANDO CON API GATEWAY…';
+    try {
+      const response = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`API Gateway respondió ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('La API debe responder con una lista de vehículos.');
+      const apiShips = data.map(normalizeApiShip).filter(ship => ship.id && ship.model);
+      if (!apiShips.length) throw new Error('La tabla no contiene vehículos disponibles.');
+      ships = apiShips;
+      cart = cart.filter(item => shipById(item.shipId)).map(item => ({ ...item, options: normalizeOptions(item.options, shipById(item.shipId)) }));
+      selectedShip = shipById(selectedShip?.id) || ships[0];
+      populateFilters();
+      $('#configShip').innerHTML = ships.map(ship => `<option value="${escapeHtml(ship.id)}">${escapeHtml(ship.model)} · ${escapeHtml(ship.brand)}</option>`).join('');
+      $('#configShip').value = selectedShip.id;
+      renderCatalog();
+      selectShip(selectedShip, { restore: savedConfig?.shipId === selectedShip.id });
+      saveCart();
+      applyFilters();
+      source.textContent = `API GATEWAY · ${ships.length} UNIDADES DESDE DYNAMODB`;
+    } catch (error) {
+      console.error('No se pudo cargar el catálogo de AWS; se mantiene la colección local.', error);
+      source.textContent = 'API NO DISPONIBLE · CATÁLOGO LOCAL ACTIVO';
+    }
   }
 
   function applyFilters() {
@@ -413,4 +475,5 @@
   document.addEventListener('orbita:3d-ready', () => {
     if (selectedShip) emitShip(selectedShip, getCurrentOptions());
   });
+  loadApiCatalog();
 })();
