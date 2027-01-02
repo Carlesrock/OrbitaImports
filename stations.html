@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a12">
+  <title>ORBITA - Estaciones espaciales</title>
+  <link rel="stylesheet" href="dealership.css">
+  <link rel="stylesheet" href="stations.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body class="stations-page orbita-store">
+  <header class="store-header">
+    <a class="store-brand" href="index.html" aria-label="ORBITA, inicio"><span class="brand-mark">O</span> ORBITA<span class="brand-sub">ESTACIONES</span></a>
+    <nav class="primary-nav is-static" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a><a href="solar3d.html">Mapa 3D</a><a href="stations.html" aria-current="page">Estaciones</a><a href="index.html#vehiculos">Naves y cohetes</a>
+    </nav>
+  </header>
+  <main>
+    <section class="station-hero">
+      <div class="station-hero-copy">
+        <p class="eyebrow"><i></i> ARCHIVO ORBITAL 01 / 05</p>
+        <h1>ESTACIÓN ESPACIAL<br><em>INTERNACIONAL</em></h1>
+        <p>Un laboratorio internacional que ha permanecido habitado continuamente desde el año 2000.</p>
+        <button class="button button-primary" id="openISS" type="button">Abrir ficha de la ISS <span>↗</span></button>
+      </div>
+      <div class="station-visual" aria-label="Reconstrucción aproximada tridimensional de la ISS">
+        <canvas id="issCanvas"></canvas>
+        <div class="station-visual-label"><span>MODELO APROXIMADO</span><b>ISS · EXTERIOR</b></div>
+      </div>
+    </section>
+
+    <section class="station-catalog section-shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">ARCHIVO DE ESTACIONES</p><h2>Laboratorios <em>en órbita.</em></h2></div>
+        <p class="section-intro">Reúne estaciones actuales e históricas. Las posiciones históricas no representan objetos actualmente activos.</p>
+      </div>
+      <div class="station-grid">
+        <button class="station-card station-card-active" type="button" data-station="iss"><span>ACTIVA</span><b>ISS</b><small>1998 / Internacional</small></button>
+        <button class="station-card" type="button" data-station="tiangong"><span>ACTIVA</span><b>TIANGONG</b><small>2011 / China</small></button>
+        <button class="station-card" type="button" data-station="skylab"><span>HISTÓRICA</span><b>SKYLAB</b><small>1973 / Estados Unidos</small></button>
+        <button class="station-card" type="button" data-station="mir"><span>HISTÓRICA</span><b>MIR</b><small>1986 / URSS / Rusia</small></button>
+        <button class="station-card" type="button" data-station="salyut"><span>HISTÓRICA</span><b>SALYUT</b><small>1971 / URSS</small></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="iss-dialog" id="issDialog" aria-labelledby="issTitle">
+    <div class="iss-panel">
+      <button class="icon-close" id="closeISS" type="button" aria-label="Cerrar ficha">×</button>
+      <p class="eyebrow">ESTACIÓN ESPACIAL INTERNACIONAL · ISS</p>
+      <h2 id="issTitle">Exploración de la ISS</h2>
+      <div class="iss-facts">
+        <div><span>ENTRADA EN ÓRBITA</span><strong>20 nov. 1998</strong></div>
+        <div><span>ÓRBITA MEDIA</span><strong>~408 km</strong></div>
+        <div><span>VELOCIDAD MEDIA</span><strong>~27.600 km/h</strong></div>
+        <div><span>TRIPULACIÓN HABITUAL</span><strong>Hasta 7 personas</strong></div>
+      </div>
+      <p>El modelo exterior mostrado es una reconstrucción aproximada basada en configuraciones públicas. Las posiciones y distribución exactas pueden variar con el montaje actual.</p>
+      <div class="source-links">
+        <a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener">Fuente: NASA · ISS <span>↗</span></a>
+        <a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station" target="_blank" rel="noopener">Fuente: ESA · ISS <span>↗</span></a>
+      </div>
+      <small>Dato histórico verificable. No se presentan datos orbitales en tiempo real en esta fase.</small>
+    </div>
+  </dialog>
+  <script type="module" src="stations.js"></script>
+</body>
+</html>
