@@ -4,268 +4,682 @@
       "PutRequest": {
         "Item": {
           "id": {
-            "S": "or-pioneer-x1"
+            "S": "orb-astra-nova"
           },
           "brand": {
             "S": "ORBITA"
           },
           "model": {
-            "S": "Pioneer X1"
+            "S": "Astra Nova"
           },
           "year": {
-            "N": "2026"
+            "N": "2150"
           },
           "category": {
-            "S": "Naves"
+            "S": "Naves personales"
           },
           "country": {
-            "S": "Orbital"
+            "S": "Luna"
           },
           "city": {
-            "S": "Sector Europa"
+            "S": "Hangar Selene"
           },
           "price": {
-            "N": "14800000"
+            "N": "2850000"
+          },
+          "maxSpeed": {
+            "N": "18500"
           },
           "range": {
-            "S": "12.000 km"
+            "S": "45.000 km"
+          },
+          "fuel": {
+            "S": "Ion Drive"
+          },
+          "capacity": {
+            "S": "2 pasajeros"
+          },
+          "capacityCount": {
+            "N": "2"
+          },
+          "passengers": {
+            "S": "2 pasajeros"
+          },
+          "mission": {
+            "S": "Tránsitos orbitales y escapadas entre estaciones."
+          },
+          "description": {
+            "S": "Una nave personal ágil y elegante, construida para convertir cada viaje orbital en una experiencia extraordinaria."
+          },
+          "color": {
+            "S": "#d9e3e5"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "orb-vela-one"
+          },
+          "brand": {
+            "S": "ORBITA"
+          },
+          "model": {
+            "S": "Vela One"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Naves personales"
+          },
+          "country": {
+            "S": "Tierra"
+          },
+          "city": {
+            "S": "Puerto Terranova"
+          },
+          "price": {
+            "N": "3650000"
+          },
+          "maxSpeed": {
+            "N": "22000"
+          },
+          "range": {
+            "S": "62.000 km"
+          },
+          "fuel": {
+            "S": "Plasma compacto"
+          },
+          "capacity": {
+            "S": "4 pasajeros"
+          },
+          "capacityCount": {
+            "N": "4"
+          },
+          "passengers": {
+            "S": "4 pasajeros"
+          },
+          "mission": {
+            "S": "Conexión rápida entre Tierra, Luna y estaciones privadas."
+          },
+          "description": {
+            "S": "La cabina panorámica y la propulsión de plasma de Vela One hacen que los viajes entre mundos se sientan como llegar a casa."
+          },
+          "color": {
+            "S": "#91cce4"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "nix-comet-r"
+          },
+          "brand": {
+            "S": "NIX AEROSPACE"
+          },
+          "model": {
+            "S": "Comet R"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Naves deportivas"
+          },
+          "country": {
+            "S": "Luna"
+          },
+          "city": {
+            "S": "Circuito Tycho"
+          },
+          "price": {
+            "N": "7900000"
+          },
+          "maxSpeed": {
+            "N": "58000"
+          },
+          "range": {
+            "S": "18.000 km"
+          },
+          "fuel": {
+            "S": "Doble ion vectorial"
+          },
+          "capacity": {
+            "S": "2 pasajeros"
+          },
+          "capacityCount": {
+            "N": "2"
+          },
+          "passengers": {
+            "S": "2 pasajeros"
+          },
+          "mission": {
+            "S": "Vuelo de alto rendimiento y competición orbital."
+          },
+          "description": {
+            "S": "Carrocería ultraligera, propulsores vectoriales y respuesta instantánea para pilotos que quieren sentir cada maniobra."
+          },
+          "color": {
+            "S": "#d8a56a"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "nix-phantom-gt"
+          },
+          "brand": {
+            "S": "NIX AEROSPACE"
+          },
+          "model": {
+            "S": "Phantom GT"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Naves deportivas"
+          },
+          "country": {
+            "S": "Marte"
+          },
+          "city": {
+            "S": "Autódromo Olympus"
+          },
+          "price": {
+            "N": "11800000"
+          },
+          "maxSpeed": {
+            "N": "76000"
+          },
+          "range": {
+            "S": "24.000 km"
+          },
+          "fuel": {
+            "S": "Fusión de pulso"
+          },
+          "capacity": {
+            "S": "2 pasajeros"
+          },
+          "capacityCount": {
+            "N": "2"
+          },
+          "passengers": {
+            "S": "2 pasajeros"
+          },
+          "mission": {
+            "S": "Recorridos de velocidad y pruebas de vuelo avanzadas."
+          },
+          "description": {
+            "S": "Una edición de pista para entusiastas: aerodinámica adaptativa y potencia de fusión en un perfil de competición."
+          },
+          "color": {
+            "S": "#ce6e68"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "aethra-peregrine"
+          },
+          "brand": {
+            "S": "AETHRA SYSTEMS"
+          },
+          "model": {
+            "S": "Peregrine 6"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Vehículos de exploración"
+          },
+          "country": {
+            "S": "Marte"
+          },
+          "city": {
+            "S": "Puerto Ares"
+          },
+          "price": {
+            "N": "22400000"
+          },
+          "maxSpeed": {
+            "N": "34500"
+          },
+          "range": {
+            "S": "680.000 km"
+          },
+          "fuel": {
+            "S": "Fusión Helios"
+          },
+          "capacity": {
+            "S": "6 exploradores"
+          },
+          "capacityCount": {
+            "N": "6"
+          },
+          "passengers": {
+            "S": "6 exploradores"
+          },
+          "mission": {
+            "S": "Expediciones planetarias y exploración del espacio profundo."
+          },
+          "description": {
+            "S": "Autonomía de largo alcance, laboratorio integrado y soporte vital redundante para misiones lejos de toda estación."
+          },
+          "color": {
+            "S": "#b6a1e8"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "aethra-longview"
+          },
+          "brand": {
+            "S": "AETHRA SYSTEMS"
+          },
+          "model": {
+            "S": "Longview 12"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Vehículos de exploración"
+          },
+          "country": {
+            "S": "Ceres"
+          },
+          "city": {
+            "S": "Estación Dawn"
+          },
+          "price": {
+            "N": "34600000"
+          },
+          "maxSpeed": {
+            "N": "41000"
+          },
+          "range": {
+            "S": "1.400.000 km"
+          },
+          "fuel": {
+            "S": "Fusión de ciclo cerrado"
+          },
+          "capacity": {
+            "S": "12 exploradores"
+          },
+          "capacityCount": {
+            "N": "12"
+          },
+          "passengers": {
+            "S": "12 exploradores"
+          },
+          "mission": {
+            "S": "Cartografía, investigación y despliegue en sistemas remotos."
+          },
+          "description": {
+            "S": "Una plataforma de exploración modular con observatorio, taller y habitabilidad para meses de misión."
+          },
+          "color": {
+            "S": "#83b9a2"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "solace-celeste"
+          },
+          "brand": {
+            "S": "SOLACE ATELIER"
+          },
+          "model": {
+            "S": "Celeste 8"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Naves de lujo"
+          },
+          "country": {
+            "S": "Tierra"
+          },
+          "city": {
+            "S": "Terminal Elysium"
+          },
+          "price": {
+            "N": "42900000"
+          },
+          "maxSpeed": {
+            "N": "52000"
+          },
+          "range": {
+            "S": "980.000 km"
+          },
+          "fuel": {
+            "S": "Fusión Helios silenciosa"
+          },
+          "capacity": {
+            "S": "8 pasajeros"
+          },
+          "capacityCount": {
+            "N": "8"
+          },
+          "passengers": {
+            "S": "8 pasajeros"
+          },
+          "mission": {
+            "S": "Viajes privados de lujo entre destinos planetarios."
+          },
+          "description": {
+            "S": "Interiores artesanales, cabina panorámica y servicio a bordo en una nave de largo alcance hecha a medida."
+          },
+          "color": {
+            "S": "#d9ff55"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "solace-ambassador"
+          },
+          "brand": {
+            "S": "SOLACE ATELIER"
+          },
+          "model": {
+            "S": "Ambassador 16"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Transportes interplanetarios"
+          },
+          "country": {
+            "S": "Luna"
+          },
+          "city": {
+            "S": "Puerto Copérnico"
+          },
+          "price": {
+            "N": "63500000"
+          },
+          "maxSpeed": {
+            "N": "48000"
+          },
+          "range": {
+            "S": "2.100.000 km"
+          },
+          "fuel": {
+            "S": "Fusión de doble núcleo"
+          },
+          "capacity": {
+            "S": "16 pasajeros"
+          },
+          "capacityCount": {
+            "N": "16"
+          },
+          "passengers": {
+            "S": "16 pasajeros"
+          },
+          "mission": {
+            "S": "Transporte cómodo de pasajeros entre planetas."
+          },
+          "description": {
+            "S": "Confort de primera clase para rutas interplanetarias, con cabinas privadas y sistemas de seguridad de última generación."
+          },
+          "color": {
+            "S": "#91cce4"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "forge-titan-hauler"
+          },
+          "brand": {
+            "S": "FORGE INDUSTRIES"
+          },
+          "model": {
+            "S": "Titan Hauler"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Vehículos de carga"
+          },
+          "country": {
+            "S": "Marte"
+          },
+          "city": {
+            "S": "Dársena Olympus"
+          },
+          "price": {
+            "N": "51200000"
+          },
+          "maxSpeed": {
+            "N": "27000"
+          },
+          "range": {
+            "S": "1.800.000 km"
+          },
+          "fuel": {
+            "S": "Fusión industrial"
+          },
+          "capacity": {
+            "S": "4 tripulantes · 420 t de carga"
+          },
+          "capacityCount": {
+            "N": "4"
+          },
+          "passengers": {
+            "S": "4 tripulantes · 420 t de carga"
+          },
+          "mission": {
+            "S": "Carga pesada, construcción orbital y suministro de colonias."
+          },
+          "description": {
+            "S": "Estructura reforzada y bahía modular de gran capacidad para llevar infraestructura donde más se necesita."
+          },
+          "color": {
+            "S": "#d8a56a"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "orb-asterion-r9"
+          },
+          "brand": {
+            "S": "ORBITA LAUNCH SYSTEMS"
+          },
+          "model": {
+            "S": "Asterion R-9"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Cohetes reutilizables"
+          },
+          "country": {
+            "S": "Tierra"
+          },
+          "city": {
+            "S": "Complejo de lanzamiento Kourou"
+          },
+          "price": {
+            "N": "29800000"
+          },
+          "maxSpeed": {
+            "N": "42000"
+          },
+          "range": {
+            "S": "350.000 km"
+          },
+          "fuel": {
+            "S": "Metano-oxígeno · 9 motores"
+          },
+          "capacity": {
+            "S": "10 pasajeros · 120 t de carga"
+          },
+          "capacityCount": {
+            "N": "10"
+          },
+          "passengers": {
+            "S": "10 pasajeros · 120 t de carga"
+          },
+          "mission": {
+            "S": "Lanzamientos orbitales y transporte reutilizable de tripulación y carga."
+          },
+          "description": {
+            "S": "Lanzador de varias etapas con morro redondeado, retorno propulsivo y un conjunto de nueve motores para misiones orbitales de alta capacidad."
+          },
+          "color": {
+            "S": "#d9e3e5"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "vigil-aegis-m4"
+          },
+          "brand": {
+            "S": "VIGIL ORBITAL"
+          },
+          "model": {
+            "S": "Aegis Relay M4"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Satélites militares"
+          },
+          "country": {
+            "S": "Órbita geoestacionaria"
+          },
+          "city": {
+            "S": "Red de comunicaciones aliadas"
+          },
+          "price": {
+            "N": "18400000"
+          },
+          "maxSpeed": {
+            "N": "27800"
+          },
+          "range": {
+            "S": "15 años de servicio"
+          },
+          "fuel": {
+            "S": "Propulsión eléctrica Hall"
+          },
+          "capacity": {
+            "S": "Sin tripulación · 8 módulos útiles"
+          },
+          "capacityCount": {
+            "N": "8"
+          },
+          "passengers": {
+            "S": "Sin tripulación · 8 módulos útiles"
+          },
+          "mission": {
+            "S": "Comunicaciones protegidas y coordinación logística entre estaciones autorizadas."
+          },
+          "description": {
+            "S": "Plataforma no armada para comunicaciones seguras y continuidad de servicios orbitales, con antena direccional y paneles solares redundantes."
+          },
+          "color": {
+            "S": "#91cce4"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "vigil-bastion-m2"
+          },
+          "brand": {
+            "S": "VIGIL ORBITAL"
+          },
+          "model": {
+            "S": "Bastion Link M2"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Satélites militares"
+          },
+          "country": {
+            "S": "Órbita media"
+          },
+          "city": {
+            "S": "Corredor de enlace Polaris"
+          },
+          "price": {
+            "N": "12600000"
+          },
+          "maxSpeed": {
+            "N": "27600"
+          },
+          "range": {
+            "S": "12 años de servicio"
           },
           "fuel": {
             "S": "Propulsión iónica"
           },
           "capacity": {
-            "S": "4 tripulantes"
-          },
-          "mission": {
-            "S": "Exploración y transporte entre estaciones orbitales."
-          },
-          "description": {
-            "S": "Nave de exploración de largo alcance, diseñada para misiones ágiles entre estaciones y puestos orbitales."
-          },
-          "color": {
-            "S": "#d9ff55"
-          },
-          "maxSpeed": {
-            "N": "42000"
-          },
-          "capacityCount": {
-            "N": "4"
-          }
-        }
-      }
-    },
-    {
-      "PutRequest": {
-        "Item": {
-          "id": {
-            "S": "lx-starling-r3"
-          },
-          "brand": {
-            "S": "LUNEX"
-          },
-          "model": {
-            "S": "Starling R3"
-          },
-          "year": {
-            "N": "2025"
-          },
-          "category": {
-            "S": "Cohetes"
-          },
-          "country": {
-            "S": "Lunar"
-          },
-          "city": {
-            "S": "Base Serenitatis"
-          },
-          "price": {
-            "N": "6800000"
-          },
-          "range": {
-            "S": "Órbita lunar"
-          },
-          "fuel": {
-            "S": "Hidrógeno líquido"
-          },
-          "capacity": {
-            "S": "18.000 kg de carga"
-          },
-          "mission": {
-            "S": "Lanzamiento de carga y suministros a órbita lunar."
-          },
-          "description": {
-            "S": "Lanzador reutilizable de dos etapas preparado para desplegar carga y módulos de suministro en la órbita lunar."
-          },
-          "color": {
-            "S": "#91a9b0"
-          },
-          "maxSpeed": {
-            "N": "42000"
-          },
-          "capacityCount": {
-            "N": "2"
-          }
-        }
-      }
-    },
-    {
-      "PutRequest": {
-        "Item": {
-          "id": {
-            "S": "nv-habitat-9"
-          },
-          "brand": {
-            "S": "NOVAFORGE"
-          },
-          "model": {
-            "S": "Habitat IX"
-          },
-          "year": {
-            "N": "2024"
-          },
-          "category": {
-            "S": "Hábitats"
-          },
-          "country": {
-            "S": "Orbital"
-          },
-          "city": {
-            "S": "Órbita baja"
-          },
-          "price": {
-            "N": "23200000"
-          },
-          "range": {
-            "S": "12 tripulantes"
-          },
-          "fuel": {
-            "S": "Panel solar"
-          },
-          "capacity": {
-            "S": "12 tripulantes"
-          },
-          "mission": {
-            "S": "Estancia científica de larga duración en órbita baja."
-          },
-          "description": {
-            "S": "Hábitat modular con sistemas de soporte vital y energía solar para expediciones científicas de larga duración."
-          },
-          "color": {
-            "S": "#a4b9ad"
-          },
-          "maxSpeed": {
-            "N": "28000"
-          },
-          "capacityCount": {
-            "N": "12"
-          }
-        }
-      }
-    },
-    {
-      "PutRequest": {
-        "Item": {
-          "id": {
-            "S": "cr-observer-s7"
-          },
-          "brand": {
-            "S": "CYGNUS"
-          },
-          "model": {
-            "S": "Observer S7"
-          },
-          "year": {
-            "N": "2026"
-          },
-          "category": {
-            "S": "Satélites"
-          },
-          "country": {
-            "S": "Deep space"
-          },
-          "city": {
-            "S": "Red EUREKA"
-          },
-          "price": {
-            "N": "4200000"
-          },
-          "range": {
-            "S": "Alta resolución"
-          },
-          "fuel": {
-            "S": "Eléctrico"
-          },
-          "capacity": {
-            "S": "1.200 kg de carga útil"
-          },
-          "mission": {
-            "S": "Observación remota y transmisión de datos científicos."
-          },
-          "description": {
-            "S": "Plataforma de observación de alta resolución con comunicaciones de largo alcance y carga útil configurable."
-          },
-          "color": {
-            "S": "#789ca8"
-          },
-          "maxSpeed": {
-            "N": "27800"
+            "S": "Sin tripulación · 6 módulos útiles"
           },
           "capacityCount": {
             "N": "6"
-          }
-        }
-      }
-    },
-    {
-      "PutRequest": {
-        "Item": {
-          "id": {
-            "S": "ae-pathfinder"
           },
-          "brand": {
-            "S": "AETHRA"
-          },
-          "model": {
-            "S": "Pathfinder II"
-          },
-          "year": {
-            "N": "2025"
-          },
-          "category": {
-            "S": "Naves"
-          },
-          "country": {
-            "S": "Marciano"
-          },
-          "city": {
-            "S": "Ruta Ares"
-          },
-          "price": {
-            "N": "31800000"
-          },
-          "range": {
-            "S": "450.000 km"
-          },
-          "fuel": {
-            "S": "Fusión híbrida"
-          },
-          "capacity": {
-            "S": "6 tripulantes"
+          "passengers": {
+            "S": "Sin tripulación · 6 módulos útiles"
           },
           "mission": {
-            "S": "Transporte de tripulación y carga en rutas interplanetarias."
+            "S": "Enlace de datos cifrado y respaldo de navegación para redes de emergencia."
           },
           "description": {
-            "S": "Vehículo interplanetario de gran autonomía con espacio para tripulación, carga y equipo de misión."
+            "S": "Satélite de apoyo no armado con antenas de enlace redundantes y una estructura compacta pensada para mantenimiento orbital."
           },
           "color": {
-            "S": "#c5b89a"
-          },
-          "maxSpeed": {
-            "N": "45000"
-          },
-          "capacityCount": {
-            "N": "6"
+            "S": "#d8a56a"
           }
         }
       }
@@ -274,52 +688,112 @@
       "PutRequest": {
         "Item": {
           "id": {
-            "S": "ki-horizon-s"
+            "S": "terravue-gaia-c4"
           },
           "brand": {
-            "S": "KIMERA"
+            "S": "TERRAVUE"
           },
           "model": {
-            "S": "Horizon S"
+            "S": "Gaia Climate C4"
           },
           "year": {
-            "N": "2023"
+            "N": "2150"
           },
           "category": {
-            "S": "Satélites"
+            "S": "Satélites civiles"
           },
           "country": {
-            "S": "Orbital"
-          },
-          "city": {
             "S": "Órbita polar"
+          },
+          "city": {
+            "S": "Consorcio climático Gaia"
           },
           "price": {
             "N": "8900000"
           },
-          "range": {
-            "S": "Cartografía global"
-          },
-          "fuel": {
-            "S": "Xenón"
-          },
-          "capacity": {
-            "S": "860 kg de carga útil"
-          },
-          "mission": {
-            "S": "Cartografía orbital y monitorización de sistemas planetarios."
-          },
-          "description": {
-            "S": "Satélite de cartografía equipado para observar grandes superficies y realizar seguimiento orbital continuado."
-          },
-          "color": {
-            "S": "#8799a3"
-          },
           "maxSpeed": {
             "N": "27500"
           },
+          "range": {
+            "S": "10 años de servicio"
+          },
+          "fuel": {
+            "S": "Paneles solares · xenón"
+          },
+          "capacity": {
+            "S": "Sin tripulación · 6 instrumentos"
+          },
           "capacityCount": {
             "N": "6"
+          },
+          "passengers": {
+            "S": "Sin tripulación · 6 instrumentos"
+          },
+          "mission": {
+            "S": "Observación climática, seguimiento de nubes y medición de cambios ambientales."
+          },
+          "description": {
+            "S": "Plataforma científica civil con sensores meteorológicos, radiadores y paneles solares desplegables para investigación ambiental."
+          },
+          "color": {
+            "S": "#83b9a2"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "id": {
+            "S": "terravue-lumen-c8"
+          },
+          "brand": {
+            "S": "TERRAVUE"
+          },
+          "model": {
+            "S": "Lumen Relay C8"
+          },
+          "year": {
+            "N": "2150"
+          },
+          "category": {
+            "S": "Satélites civiles"
+          },
+          "country": {
+            "S": "Órbita baja"
+          },
+          "city": {
+            "S": "Red abierta Lumen"
+          },
+          "price": {
+            "N": "11300000"
+          },
+          "maxSpeed": {
+            "N": "27900"
+          },
+          "range": {
+            "S": "11 años de servicio"
+          },
+          "fuel": {
+            "S": "Propulsión eléctrica solar"
+          },
+          "capacity": {
+            "S": "Sin tripulación · 8 módulos útiles"
+          },
+          "capacityCount": {
+            "N": "8"
+          },
+          "passengers": {
+            "S": "Sin tripulación · 8 módulos útiles"
+          },
+          "mission": {
+            "S": "Conectividad civil, retransmisión de datos científicos y comunicaciones de emergencia."
+          },
+          "description": {
+            "S": "Satélite civil de retransmisión con antena de alta ganancia, paneles solares amplios y módulos de servicio intercambiables."
+          },
+          "color": {
+            "S": "#d9e3e5"
           }
         }
       }
