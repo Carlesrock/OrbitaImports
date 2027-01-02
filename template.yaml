@@ -3,7 +3,7 @@ Transform: AWS::Serverless-2016-10-31
 Description: ORBITA space vehicle catalogue with a read-only API
 Globals:
   Function:
-    Runtime: python3.12
+    Runtime: nodejs22.x
     Timeout: 15
     Environment:
       Variables:

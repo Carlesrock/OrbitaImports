@@ -1,0 +1,11 @@
+{
+  "name": "orbita-cars-lambda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS Lambda handler for the ORBITA vehicle catalogue",
+  "main": "app.js",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.750.0",
+    "@aws-sdk/lib-dynamodb": "^3.750.0"
+  }
+}

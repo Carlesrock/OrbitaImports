@@ -27,7 +27,11 @@ La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d
 
 ## Despliegue estático en AWS
 
-El repositorio incluye infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). El catálogo usa `GET /cars`; la Lambda consulta `CarsTable` y devuelve el inventario como JSON. El permiso IAM de la función es de solo lectura: el carrito y las configuraciones siguen guardándose localmente en el navegador.
+El repositorio incluye infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). La Lambda de Node.js (`lambda/app.js`) consulta `CarsTable` y devuelve el inventario como JSON para `GET /cars`. El permiso IAM de la función es de solo lectura: el carrito y las configuraciones siguen guardándose localmente en el navegador. El manejador Python anterior se conserva en `lambda/app.py`, pero SAM despliega Node.js 22.
+
+### Importar la API manualmente en API Gateway
+
+Usa [api-gateway-openapi.json](./api-gateway-openapi.json) para crear una API REST mediante la opción de importar una API en API Gateway. Antes de importar, sustituye en `x-amazon-apigateway-integration.uri` la región `eu-west-1`, el ID de cuenta `123456789012` y `YOUR_LAMBDA_FUNCTION_NAME` por los valores reales de tu Lambda. Después de importar, despliega la API en una etapa (por ejemplo, `prod`) y concede a API Gateway permiso para invocar la función Lambda. Si despliegas con SAM, no necesitas importar este archivo: SAM crea la API automáticamente.
 
 ## Conectar el catálogo con AWS
 
