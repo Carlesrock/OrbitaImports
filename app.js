@@ -431,17 +431,77 @@
       toast('El código promocional no es válido.', true);
     }
   });
-  $('#checkoutButton').addEventListener('click', () => {
+  $('#checkoutButton').addEventListener('click', async () => {
     if (!cart.length) return;
-    const orderCode = `ORB-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    $('#orderReference').textContent = `REFERENCIA DE MISIÓN · ${orderCode}`;
-    cart = [];
-    activePromo = '';
-    $('#promoCode').value = '';
-    $('#promoMessage').textContent = '';
-    saveCart();
-    closeDialog($('#cartDialog'));
-    openDialog($('#successDialog'));
+    if (!apiUrl) {
+      toast('No hay una API configurada para guardar la compra.', true);
+      return;
+    }
+
+    const subtotal = cart.reduce(
+      (sum, item) => sum + configuredPrice(shipById(item.shipId), item.options),
+      0,
+    );
+    const discount =
+      activePromo === 'ORBITA2150'
+        ? Math.round(subtotal * 0.1)
+        : activePromo === 'FIRSTFLIGHT'
+          ? Math.round(subtotal * 0.05)
+          : 0;
+    const payload = {
+      items: cart.map(item => {
+        const ship = shipById(item.shipId);
+        return {
+          shipId: ship.id,
+          brand: ship.brand,
+          model: ship.model,
+          category: ship.category,
+          price: configuredPrice(ship, item.options),
+          options: item.options
+        };
+      }),
+      subtotal,
+      discount,
+      total: subtotal - discount,
+      promoCode: activePromo
+    };
+    const checkoutButton = $('#checkoutButton');
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = 'GUARDANDO COMPRA…';
+    $('#cartItems').querySelectorAll('button').forEach(button => { button.disabled = true; });
+    $('#promoCode').disabled = true;
+    $('#applyPromo').disabled = true;
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || `API Gateway respondió ${response.status}`);
+      }
+      if (!result.reference) throw new Error('La API no devolvió la referencia de compra.');
+
+      $('#orderReference').textContent = `REFERENCIA DE MISIÓN · ${result.reference}`;
+      cart = [];
+      activePromo = '';
+      $('#promoCode').value = '';
+      $('#promoMessage').textContent = '';
+      saveCart();
+      closeDialog($('#cartDialog'));
+      openDialog($('#successDialog'));
+    } catch (error) {
+      console.error('No se pudo guardar la compra en DynamoDB.', error);
+      toast('No se pudo guardar la compra. Tu carrito se mantiene; inténtalo de nuevo.', true);
+    } finally {
+      checkoutButton.innerHTML = 'FINALIZAR COMPRA SIMULADA <span>↗</span>';
+      checkoutButton.disabled = cart.length === 0;
+      $('#cartItems').querySelectorAll('button').forEach(button => { button.disabled = false; });
+      $('#promoCode').disabled = false;
+      $('#applyPromo').disabled = false;
+    }
   });
   $('#finishPurchase').addEventListener('click', () => closeDialog($('#successDialog')));
 

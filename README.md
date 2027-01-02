@@ -27,18 +27,29 @@ La página principal usa `ships.js`, `app.js`, `dealership.css` y `dealership-3d
 
 ## Despliegue estático en AWS
 
-El repositorio incluye infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). La Lambda de Node.js (`lambda/app.js`) consulta `CarsTable` y devuelve el inventario como JSON para `GET /cars`. El permiso IAM de la función es de solo lectura: el carrito y las configuraciones siguen guardándose localmente en el navegador. El manejador Python anterior se conserva en `lambda/app.py`, pero SAM despliega Node.js 22.
+El repositorio incluye infraestructura AWS SAM con S3, API Gateway, Lambda y DynamoDB (`template.yaml`, `lambda/` y `events/`). La Lambda de Node.js (`lambda/app.js`) consulta `CarsTable` para el catálogo y guarda las compras simuladas en la tabla existente `navetabla`, con `id` (String) como clave de partición. El checkout no procesa pagos ni recoge datos personales. El manejador Python anterior se conserva en `lambda/app.py`, pero SAM despliega Node.js 22.
+
+### Publicar los archivos del sitio en S3
+
+SAM crea el bucket, pero no publica en él el sitio estático. Después de `sam deploy --guided`, copia el valor `BucketName` de las salidas y ejecuta desde la carpeta del proyecto:
+
+```powershell
+$bucket = "PEGA_AQUI_EL_VALOR_DE_BucketName"
+aws s3 sync . "s3://$bucket" --exclude "*" --include "*.html" --include "*.js" --include "*.css" --exclude "lambda/*" --exclude "events/*" --exclude ".git/*" --exclude ".agents/*"
+```
+
+Esto coloca `index.html` y los recursos del sitio en la raíz del bucket. Luego abre la salida `WebsiteURL` del despliegue. Si aparece `404 NoSuchKey` con `Key: index.html`, comprueba que la sincronización terminó correctamente y que se está usando el mismo bucket de `BucketName`.
 
 ### Importar la API manualmente en API Gateway
 
-Usa [api-gateway-openapi.json](./api-gateway-openapi.json) para crear una API REST mediante la opción de importar una API en API Gateway. Antes de importar, sustituye en `x-amazon-apigateway-integration.uri` la región `eu-west-1`, el ID de cuenta `123456789012` y `YOUR_LAMBDA_FUNCTION_NAME` por los valores reales de tu Lambda. Después de importar, despliega la API en una etapa (por ejemplo, `prod`) y concede a API Gateway permiso para invocar la función Lambda. Si despliegas con SAM, no necesitas importar este archivo: SAM crea la API automáticamente.
+Usa [api-gateway-openapi.json](./api-gateway-openapi.json) para importar una API REST con `GET` y `POST /navetabla`. Antes de importar, sustituye el ID de cuenta `123456789012` y `YOUR_LAMBDA_FUNCTION_NAME` por los valores reales de tu Lambda. Configura la Lambda con `ORDERS_TABLE_NAME=navetabla`, concede a su rol `dynamodb:PutItem` sobre esa tabla y permite que API Gateway invoque la función para ambos métodos. Después de importar, despliega la API en la etapa `Desarrollo`. Si despliegas con SAM, no necesitas importar este archivo: SAM crea `GET` y `POST /cars` automáticamente.
 
 ## Conectar el catálogo con AWS
 
 1. Instala y configura AWS CLI y AWS SAM.
-2. Desde esta carpeta ejecuta `sam build` y luego `sam deploy --guided`.
+2. Desde esta carpeta ejecuta `sam build` y luego `sam deploy --guided`. El stack espera que `navetabla` ya exista en la misma región y cuenta.
 3. Copia el valor `ApiURL` que muestra el despliegue en `api-config.js`, por ejemplo: `window.ORBITA_API_URL = 'https://<api-id>.execute-api.<region>.amazonaws.com/prod/cars';`.
 4. Si quieres cargar datos de ejemplo, importa `events/seed.json` en la tabla física cuyo nombre devuelve `TableName`. El JSON de ejemplo usa `CarsTable` como nombre lógico; cambia esa clave superior por el nombre físico antes de importarlo.
 5. Publica también `api-config.js` junto con los demás archivos del sitio. Sin URL configurada, el catálogo conserva `ships.js` como modo local de demostración; si la API falla, vuelve a esa colección y lo indica en pantalla.
 
-La tabla usa `id` (String) como clave de partición y guarda atributos flexibles por vehículo: `brand`, `model`, `category`, `price`, `maxSpeed`, `capacityCount`, `passengers`, `range`, `fuel`, `capacity`, `mission`, `description` y `color`. La consulta admite parámetros opcionales `brand`/`manufacturer`, `model`, `country`, `category`, `maxPrice`, `minSpeed` y `minCapacity`.
+`CarsTable` usa `id` (String) como clave de partición y guarda atributos flexibles por vehículo: `brand`, `model`, `category`, `price`, `maxSpeed`, `capacityCount`, `passengers`, `range`, `fuel`, `capacity`, `mission`, `description` y `color`. El catálogo admite `brand`/`manufacturer`, `model`, `country`, `category`, `maxPrice`, `minSpeed` y `minCapacity`. Cada registro de `navetabla` guarda la referencia, fecha, estado simulado, naves/configuraciones y totales de una compra.

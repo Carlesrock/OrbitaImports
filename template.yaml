@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: ORBITA space vehicle catalogue with a read-only API
+Description: ORBITA vehicle catalogue and simulated order API
 Globals:
   Function:
     Runtime: nodejs22.x
@@ -8,6 +8,7 @@ Globals:
     Environment:
       Variables:
         TABLE_NAME: !Ref CarsTable
+        ORDERS_TABLE_NAME: navetabla
 Resources:
   SiteBucket:
     Type: AWS::S3::Bucket
@@ -31,17 +32,29 @@ Resources:
     Type: AWS::Serverless::Api
     Properties:
       StageName: prod
-      Cors: "'*'"
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'Content-Type,Accept'"
+        AllowMethods: "'GET,POST,OPTIONS'"
   CarsFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: lambda/
       Handler: app.handler
-      Policies: [{DynamoDBReadPolicy: {TableName: !Ref CarsTable}}]
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref CarsTable
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/navetabla'
       Events:
         Search: {Type: Api, Properties: {RestApiId: !Ref CarsApi, Path: /cars, Method: get}}
+        SaveOrder: {Type: Api, Properties: {RestApiId: !Ref CarsApi, Path: /cars, Method: post}}
 Outputs:
   WebsiteURL: {Value: !Sub 'http://${SiteBucket}.s3-website-${AWS::Region}.amazonaws.com'}
   ApiURL: {Value: !Sub 'https://${CarsApi}.execute-api.${AWS::Region}.amazonaws.com/prod/cars'}
   TableName: {Value: !Ref CarsTable}
+  OrdersTableName: {Value: navetabla}
   BucketName: {Value: !Ref SiteBucket}
