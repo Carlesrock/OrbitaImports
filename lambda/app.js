@@ -7,8 +7,8 @@ const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
 const { randomUUID } = require("node:crypto");
 
 const client = DynamoDBDocumentClient.from(new DynamoDBClient({}));
-const tableName = process.env.TABLE_NAME;
-const ordersTableName = process.env.ORDERS_TABLE_NAME;
+const tableName = process.env.TABLE_NAME || "navetabla";
+const ordersTableName = process.env.ORDERS_TABLE_NAME || tableName;
 const headers = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",

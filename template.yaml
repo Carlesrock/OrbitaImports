@@ -7,7 +7,7 @@ Globals:
     Timeout: 15
     Environment:
       Variables:
-        TABLE_NAME: !Ref CarsTable
+        TABLE_NAME: navetabla
         ORDERS_TABLE_NAME: navetabla
 Resources:
   SiteBucket:
@@ -22,12 +22,6 @@ Resources:
       PolicyDocument:
         Version: '2012-10-17'
         Statement: [{Effect: Allow, Principal: '*', Action: s3:GetObject, Resource: !Sub '${SiteBucket.Arn}/*'}]
-  CarsTable:
-    Type: AWS::DynamoDB::Table
-    Properties:
-      BillingMode: PAY_PER_REQUEST
-      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
-      KeySchema: [{AttributeName: id, KeyType: HASH}]
   CarsApi:
     Type: AWS::Serverless::Api
     Properties:
@@ -43,7 +37,7 @@ Resources:
       Handler: app.handler
       Policies:
         - DynamoDBReadPolicy:
-            TableName: !Ref CarsTable
+            TableName: navetabla
         - Version: '2012-10-17'
           Statement:
             - Effect: Allow
@@ -55,6 +49,6 @@ Resources:
 Outputs:
   WebsiteURL: {Value: !Sub 'http://${SiteBucket}.s3-website-${AWS::Region}.amazonaws.com'}
   ApiURL: {Value: !Sub 'https://${CarsApi}.execute-api.${AWS::Region}.amazonaws.com/prod/cars'}
-  TableName: {Value: !Ref CarsTable}
+  TableName: {Value: navetabla}
   OrdersTableName: {Value: navetabla}
   BucketName: {Value: !Ref SiteBucket}
