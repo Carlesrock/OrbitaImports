@@ -1,3 +1,1 @@
-// Paste the API Gateway URL from the SAM deployment output, for example:
-// window.ORBITA_API_URL = 'https://<api-id>.execute-api.<region>.amazonaws.com/prod/cars';
-window.ORBITA_API_URL = window.ORBITA_API_URL || '';
+window.ORBITA_API_URL = 'https://ozr0q2ncxb.execute-api.us-east-1.amazonaws.com/Desarrollo/navetabla';
